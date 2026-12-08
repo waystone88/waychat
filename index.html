@@ -50,7 +50,7 @@
 
     <aside id="sidebar" class="fixed inset-y-0 left-0 w-80 bg-gray-100 dark:bg-gray-800 flex flex-col border-r border-gray-300 dark:border-gray-700 h-full shrink-0 transform -translate-x-full transition-transform duration-300 md:translate-x-0 shadow-2xl md:shadow-none pointer-events-none md:pointer-events-auto" style="z-index: 60;">
         <div class="p-4 flex justify-between items-center border-b border-gray-300 dark:border-gray-700 pt-[calc(1rem+env(safe-area-inset-top))]">
-            <h1 class="text-2xl font-bold tracking-tight flex items-baseline gap-1.5">WayChat<span class="text-xs font-normal text-gray-400 dark:text-gray-500">v6.7</span></h1>
+            <h1 class="text-2xl font-bold tracking-tight flex items-baseline gap-1.5">WayChat<span class="text-xs font-normal text-gray-400 dark:text-gray-500">v6.8</span></h1>
             <button onclick="toggleDarkMode()" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
                 <svg class="dark:hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 <svg class="hidden dark:inline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -133,10 +133,15 @@
 
             <div class="max-w-4xl mx-auto flex items-end gap-2.5 relative pointer-events-auto">
                 
-                <button onclick="toggleThinkingModeViaBtn()" id="thinking-bulb-btn" class="w-11 h-11 flex items-center justify-center rounded-full bg-white/90 dark:bg-gray-800/90 border border-gray-300/50 dark:border-gray-700/50 shadow-lg backdrop-blur-xl shrink-0 text-gray-700 dark:text-gray-300 transition-all mb-[11px]">
-                    <i class="fa-regular fa-lightbulb text-xl"></i>
-                </button>
-                <input type="checkbox" id="thinking-mode-toggle" class="sr-only">
+                <div class="relative shrink-0 mb-[11px]">
+                    <button onclick="toggleEffortPopover(event)" id="thinking-bulb-btn" class="w-11 h-11 flex items-center justify-center rounded-full bg-white/90 dark:bg-gray-800/90 border border-blue-500/60 dark:border-blue-400/60 shadow-lg backdrop-blur-xl shrink-0 text-blue-500 dark:text-blue-400 transition-all relative">
+                        <i class="fa-solid fa-lightbulb text-xl"></i>
+                        <span id="effort-badge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold leading-none">H</span>
+                    </button>
+                    <div id="effort-popover" class="hidden absolute bottom-full left-0 mb-2 w-40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 rounded-2xl z-50 flex flex-col overflow-hidden p-1.5">
+                        <div id="effort-popover-content" class="space-y-0.5"></div>
+                    </div>
+                </div>
                 
                 <div class="flex-1 flex items-end gap-2 relative bg-white/90 dark:bg-gray-800/90 border border-gray-300/50 dark:border-gray-700/50 rounded-[24px] p-2 text-base shadow-2xl backdrop-blur-xl transition-all">
                     <textarea id="message-input" rows="1" class="flex-1 resize-none bg-transparent pl-4 pr-1 py-2.5 text-base md:text-lg focus:outline-none text-gray-900 dark:text-gray-100 min-h-[40px] max-h-[160px] align-bottom border-0" placeholder="输入消息..." onkeydown="handleInputKeydown(event)" oninput="autoResize(this)" onfocus="document.getElementById('bottom-bar').style.paddingBottom = '8px'" onblur="document.getElementById('bottom-bar').style.paddingBottom = 'calc(1rem + env(safe-area-inset-bottom))'"></textarea>
@@ -348,7 +353,8 @@
                 deepseekModels: ['deepseek-v4-flash'],
                 minimaxModels: ['MiniMax-M3.1-Flash'],
                 darkMode: false, 
-                thinkingMode: false,
+                deepseekEffort: 'high',
+                minimaxEffort: 'xhigh',
                 temperature: 1.0,
                 maxTokens: 8000, 
                 historyTurns: 20,
@@ -397,7 +403,7 @@
                 if (savedState) {
                     const parsed = JSON.parse(savedState);
                     state = { ...state, ...parsed };
-                    state.config = { ...{provider: 'deepseek', apiUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-v4-flash', deepseekApiUrl: 'https://api.deepseek.com/v1', deepseekApiKey: '', deepseekModel: 'deepseek-v4-flash', minimaxApiUrl: 'https://api.minimax.cn/v1', minimaxApiKey: '', minimaxModel: 'MiniMax-M3.1-Flash', darkMode: false, thinkingMode: false, temperature: 1.0, maxTokens: 8000, historyTurns: 20, fontSize: 16, uiFontSize: 16}, ...parsed.config };
+                    state.config = { ...{provider: 'deepseek', apiUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-v4-flash', deepseekApiUrl: 'https://api.deepseek.com/v1', deepseekApiKey: '', deepseekModel: 'deepseek-v4-flash', minimaxApiUrl: 'https://api.minimax.cn/v1', minimaxApiKey: '', minimaxModel: 'MiniMax-M3.1-Flash', darkMode: false, deepseekEffort: 'high', minimaxEffort: 'xhigh', temperature: 1.0, maxTokens: 8000, historyTurns: 20, fontSize: 16, uiFontSize: 16}, ...parsed.config };
                     if (!state.config.deepseekApiKey) state.config.deepseekApiKey = state.config.apiKey || '';
                     if (!state.config.deepseekModel) state.config.deepseekModel = state.config.model || 'deepseek-v4-flash';
                     if (!state.config.deepseekApiUrl) state.config.deepseekApiUrl = state.config.apiUrl || 'https://api.deepseek.com/v1';
@@ -431,6 +437,10 @@
                         state.config.apiUrl = state.config.deepseekApiUrl || 'https://api.deepseek.com/v1';
                         state.config.apiKey = state.config.deepseekApiKey || '';
                     }
+                    // v6.8 迁移：旧 thinkingMode 布尔 → 各服务商 effort 档位
+                    if (state.config.thinkingMode !== undefined) delete state.config.thinkingMode;
+                    if (!state.config.deepseekEffort) state.config.deepseekEffort = 'high';
+                    if (!state.config.minimaxEffort) state.config.minimaxEffort = 'xhigh';
                     if(parsed.prompts && !parsed.systemCards) state.systemCards = parsed.prompts;
                     if(!state.characterCards) state.characterCards = [];
                     if(!state.plotCards) state.plotCards = [];
@@ -463,9 +473,6 @@
                 if(!s.updatedAt) s.updatedAt = parseInt(s.id) || Date.now();
             });
 
-            const toggleElement = document.getElementById('thinking-mode-toggle');
-            if (toggleElement) toggleElement.checked = !!state.config.thinkingMode;
-            
             applyDarkMode(); 
             applyUiFontSize();
             renderSessions(); 
@@ -876,6 +883,11 @@
             if(mPopover && !mPopover.classList.contains('hidden') && !mPopover.contains(e.target) && !mBtn.contains(e.target)) {
                 closeModelPopover();
             }
+            const ePop = document.getElementById('effort-popover');
+            const eBtn = document.getElementById('thinking-bulb-btn');
+            if(ePop && !ePop.classList.contains('hidden') && !ePop.contains(e.target) && !eBtn.contains(e.target)) {
+                closeEffortPopover();
+            }
         });
 
         function renderMatrixPopover() {
@@ -968,28 +980,83 @@
         
         function applyDarkMode() { document.documentElement.classList.toggle('dark', state.config.darkMode); }
 
-        function toggleThinkingModeViaBtn() {
-            state.config.thinkingMode = !state.config.thinkingMode;
-            const toggleElement = document.getElementById('thinking-mode-toggle');
-            if (toggleElement) toggleElement.checked = state.config.thinkingMode;
-            saveState();
-            updateThinkingBulbUI();
+        const EFFORT_LEVELS = {
+            deepseek: [
+                { value: 'low', label: '低思考', badge: 'L' },
+                { value: 'high', label: '高思考', badge: 'H' },
+                { value: 'max', label: '最强思考', badge: 'MX' },
+            ],
+            minimax: [
+                { value: 'low', label: '低', badge: 'L' },
+                { value: 'medium', label: '中', badge: 'M' },
+                { value: 'high', label: '高', badge: 'H' },
+                { value: 'xhigh', label: '更高', badge: 'XH' },
+                { value: 'max', label: '最强', badge: 'MX' },
+            ],
+        };
+
+        function currentProvider() {
+            return state.config.provider || 'deepseek';
         }
 
-        function toggleThinkingMode(event) {
-            state.config.thinkingMode = event.target.checked;
+        function currentEffort() {
+            const p = currentProvider();
+            return state.config[p + 'Effort'] || (p === 'minimax' ? 'xhigh' : 'high');
+        }
+
+        function effortLevelsFor(provider) {
+            return EFFORT_LEVELS[provider] || [{ value: 'high', label: '高', badge: 'H' }];
+        }
+
+        function toggleEffortPopover(event) {
+            if (event) event.stopPropagation();
+            const pop = document.getElementById('effort-popover');
+            if (!pop) return;
+            if (pop.classList.contains('hidden')) {
+                renderEffortPopover();
+                pop.classList.remove('hidden');
+            } else {
+                closeEffortPopover();
+            }
+        }
+
+        function closeEffortPopover() {
+            document.getElementById('effort-popover')?.classList.add('hidden');
+        }
+
+        function renderEffortPopover() {
+            const container = document.getElementById('effort-popover-content');
+            if (!container) return;
+            const p = currentProvider();
+            const levels = effortLevelsFor(p);
+            const cur = currentEffort();
+            container.innerHTML = levels.map(lv => {
+                const active = lv.value === cur;
+                return `<button onclick="setEffort('${lv.value}')" class="w-full text-left px-3 py-2 rounded-xl transition text-sm ${active ? 'bg-blue-600 text-white font-bold' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'}">
+                    <span class="flex items-center justify-between">
+                        <span>${lv.label}</span>
+                        <span class="${active ? 'text-white/80' : 'text-gray-400 dark:text-gray-500'} font-mono text-xs">${lv.value}</span>
+                    </span>
+                </button>`;
+            }).join('');
+        }
+
+        function setEffort(value) {
+            const p = currentProvider();
+            state.config[p + 'Effort'] = value;
             saveState();
             updateThinkingBulbUI();
+            closeEffortPopover();
         }
 
         function updateThinkingBulbUI() {
-            const btn = document.getElementById('thinking-bulb-btn');
-            if (!btn) return;
-            if (state.config.thinkingMode) {
-                btn.className = "w-11 h-11 flex items-center justify-center rounded-full bg-white/90 dark:bg-gray-800/90 border border-blue-500/60 dark:border-blue-400/60 shadow-lg backdrop-blur-xl shrink-0 text-blue-500 dark:text-blue-400 font-bold mb-[11px]";
-            } else {
-                btn.className = "w-11 h-11 flex items-center justify-center rounded-full bg-white/90 dark:bg-gray-800/90 border border-gray-300/50 dark:border-gray-700/50 shadow-lg backdrop-blur-xl shrink-0 text-gray-700 dark:text-gray-300 mb-[11px]";
-            }
+            const badge = document.getElementById('effort-badge');
+            if (!badge) return;
+            const p = currentProvider();
+            const levels = effortLevelsFor(p);
+            const cur = currentEffort();
+            const lv = levels.find(l => l.value === cur) || levels[0];
+            badge.innerText = lv.badge || 'H';
         }
 
         function openModal(id) {
@@ -1982,12 +2049,13 @@
                 stream: true,
                 temperature: state.config.temperature ?? 1.0,
                 max_tokens: state.config.maxTokens ?? 8000,
-                thinking: { type: state.config.thinkingMode ? "enabled" : "disabled" }
+                thinking: { type: "enabled" },
+                reasoning_effort: state.config.deepseekEffort || 'high'
             };
             if (provider === 'minimax') {
                 delete payload.thinking;
                 payload.reasoning_split = true;
-                payload.reasoning_effort = 'xhigh';
+                payload.reasoning_effort = state.config.minimaxEffort || 'xhigh';
             }
             
             let aiMessageIndex = activeSession.messages.length - 1;
