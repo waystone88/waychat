@@ -50,7 +50,7 @@
 
     <aside id="sidebar" class="fixed inset-y-0 left-0 w-80 bg-gray-100 dark:bg-gray-800 flex flex-col border-r border-gray-300 dark:border-gray-700 h-full shrink-0 transform -translate-x-full transition-transform duration-300 md:translate-x-0 shadow-2xl md:shadow-none pointer-events-none md:pointer-events-auto" style="z-index: 60;">
         <div class="p-4 flex justify-between items-center border-b border-gray-300 dark:border-gray-700 pt-[calc(1rem+env(safe-area-inset-top))]">
-            <h1 class="text-2xl font-bold tracking-tight flex items-baseline gap-1.5">WayChat<span class="text-xs font-normal text-gray-400 dark:text-gray-500">v6.8</span></h1>
+            <h1 class="text-2xl font-bold tracking-tight flex items-baseline gap-1.5">WayChat<span class="text-xs font-normal text-gray-400 dark:text-gray-500">v6.9</span></h1>
             <button onclick="toggleDarkMode()" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
                 <svg class="dark:hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 <svg class="hidden dark:inline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -1809,6 +1809,7 @@
                     <div class="flex flex-col items-start group w-full mb-6 mt-2 max-w-5xl mx-auto">
                         <div class="w-full relative flex flex-col items-start">
                             <div class="py-2 message-content prose dark:prose-invert max-w-none text-gray-900 dark:text-gray-100 w-full" style="${fontSizeStyle}">${parsedContent}</div>
+                            ${msg.model ? `<div class="text-xs text-gray-400 dark:text-gray-500 mt-1.5 ml-1 select-none">生成模型：${escapeHTML((msg.model || '').replace(/-/g, ' '))}</div>` : ''}
                             
                             <div class="flex gap-5 md:gap-4 text-gray-500 md:text-gray-600 mt-1 ml-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity pointer-events-none ${isGenerating ? 'hidden' : ''}">
                                 <button onclick="copyMessage(${index})" class="hover:text-indigo-500 p-1 -m-1 pointer-events-auto" title="复制文本"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -1980,7 +1981,8 @@
                 renderSessions();
             }
             
-            activeSession.messages.push({ role: 'assistant', content: '', reasoning: '' });
+            const targetModel = state.config.model || 'deepseek-v4-flash';
+            activeSession.messages.push({ role: 'assistant', content: '', reasoning: '', model: targetModel });
             
             abortController = new AbortController();
             scrollLockUntil = Date.now() + 300;
@@ -2004,8 +2006,6 @@
             document.getElementById('send-btn').classList.add('hidden');
             document.getElementById('stop-btn').classList.remove('hidden');
 
-            const targetModel = state.config.model || 'deepseek-v4-flash';
-            
             let apiMessages = activeSession.messages.slice(0, -1).map(m => ({ role: m.role, content: m.content }));
             
             const maxTurns = state.config.historyTurns || 20;
