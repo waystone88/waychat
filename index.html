@@ -869,6 +869,7 @@
         let toastTimer = null;
 
         let draftSystemPrompt = null;
+        let draftSystems = [];
         let draftCharacters = [];
         let draftPlots = [];
         let matrixMode = 'session';
@@ -910,15 +911,32 @@
             }
         }
 
+        function migrateSessionSystems(s) {
+            if (!s) return;
+            if (!Array.isArray(s.activeSystems)) s.activeSystems = [];
+            if (s.systemPrompt) {
+                const matched = state.systemCards.find(c => c.title === s.systemPrompt.title)
+                    || state.systemCards.find(c => c.content === s.systemPrompt.content);
+                if (matched) {
+                    if (!s.activeSystems.includes(matched.id)) s.activeSystems.push(matched.id);
+                    delete s.systemPrompt;
+                }
+            }
+            // Deduplicate and drop stale IDs no longer in systemCards
+            s.activeSystems = [...new Set(s.activeSystems)].filter(id => state.systemCards.some(c => c.id === id));
+        }
+
         function getMatrixContext() {
             if (matrixMode === 'draft') {
                 return {
                     systemPrompt: draftSystemPrompt,
+                    activeSystems: draftSystems,
                     activeCharacters: draftCharacters,
                     activePlots: draftPlots
                 };
             }
             const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
+            if (activeSession && !Array.isArray(activeSession.activeSystems)) activeSession.activeSystems = [];
             return activeSession || null;
         }
 
@@ -973,6 +991,20 @@
                     if(!state.plotCards) state.plotCards = [];
                     if(!state.trash) state.trash = [];
                     if(parsed.draftSystemPrompt !== undefined) draftSystemPrompt = parsed.draftSystemPrompt;
+                    if(Array.isArray(parsed.draftSystems)) {
+                        draftSystems = [...parsed.draftSystems];
+                    } else {
+                        draftSystems = [];
+                    }
+                    if(draftSystemPrompt) {
+                        const matchedDraft = state.systemCards.find(c => c.title === draftSystemPrompt.title)
+                            || state.systemCards.find(c => c.content === draftSystemPrompt.content);
+                        if (matchedDraft) {
+                            if (!draftSystems.includes(matchedDraft.id)) draftSystems.push(matchedDraft.id);
+                            draftSystemPrompt = null;
+                        }
+                    }
+                    draftSystems = [...new Set(draftSystems)].filter(id => state.systemCards.some(c => c.id === id));
                     if(parsed.draftCharacters) draftCharacters = parsed.draftCharacters;
                     if(parsed.draftPlots) draftPlots = parsed.draftPlots;
                 } else {
@@ -995,10 +1027,13 @@
             createNewSession(false);
 
             state.sessions.forEach(s => {
+                migrateSessionSystems(s);
                 if(!s.activeCharacters) s.activeCharacters = [];
                 if(!s.activePlots) s.activePlots = [];
                 if(!s.updatedAt) s.updatedAt = parseInt(s.id) || Date.now();
             });
+            (state.trash || []).forEach(t => { if (t && t.session) migrateSessionSystems(t.session); });
+            saveState();
 
             applyDarkMode();
             applyUiFontSize();
@@ -1034,6 +1069,7 @@
                     characterCards: state.characterCards,
                     plotCards: state.plotCards,
                     draftSystemPrompt: draftSystemPrompt,
+                    draftSystems: draftSystems,
                     draftCharacters: draftCharacters,
                     draftPlots: draftPlots,
                     trash: state.trash
@@ -1057,6 +1093,7 @@
                 characterCards: state.characterCards,
                 plotCards: state.plotCards,
                 draftSystemPrompt: draftSystemPrompt,
+                draftSystems: draftSystems,
                 draftCharacters: draftCharacters,
                 draftPlots: draftPlots,
                 trash: state.trash
@@ -1237,6 +1274,7 @@
 
             if (abortController) stopGeneration();
             draftSystemPrompt = null;
+            draftSystems = [];
             draftCharacters = [];
             draftPlots = [];
             closeModal('settings-modal');
@@ -1473,6 +1511,7 @@
             if (idx === -1) return;
             const item = state.trash[idx];
             state.trash.splice(idx, 1);
+            migrateSessionSystems(item.session);
             state.sessions.unshift(item.session);
             state.activeSessionId = item.session.id;
             closeModal('trash-modal');
@@ -1678,9 +1717,14 @@
 
             let html = '';
 
+            if(activeSession.activeSystems && activeSession.activeSystems.length > 0) {
+                activeSession.activeSystems.forEach(id => {
+                    const sysCard = state.systemCards.find(c => c.id === id);
+                    if(sysCard) html += buildPopoverItem('文风', sysCard.title, 'system', id, 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400');
+                });
+            }
             if(activeSession.systemPrompt) {
-                const sysCard = state.systemCards.find(c => c.title === activeSession.systemPrompt.title);
-                if(sysCard) html += buildPopoverItem('文风', activeSession.systemPrompt.title, 'system', sysCard.id, 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400');
+                html += buildPopoverItem('文风', activeSession.systemPrompt.title, 'legacy-system', 'legacy', 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400');
             }
 
             if(activeSession.activeCharacters && activeSession.activeCharacters.length > 0) {
@@ -1727,16 +1771,19 @@
             if(!activeSession) return;
 
             if(type === 'system') {
+                activeSession.activeSystems = (activeSession.activeSystems || []).filter(sId => sId !== id);
+            } else if (type === 'legacy-system') {
                 delete activeSession.systemPrompt;
             } else if (type === 'character') {
-                activeSession.activeCharacters = activeSession.activeCharacters.filter(cId => cId !== id);
+                activeSession.activeCharacters = (activeSession.activeCharacters || []).filter(cId => cId !== id);
             } else if (type === 'plot') {
-                activeSession.activePlots = activeSession.activePlots.filter(pId => pId !== id);
+                activeSession.activePlots = (activeSession.activePlots || []).filter(pId => pId !== id);
             }
 
             saveState();
             renderMatrixPopover();
             updateBanner(activeSession);
+            renderSessions();
             if (activeSession.messages.length === 0) renderChat();
         }
 
@@ -2055,6 +2102,7 @@
                 id: Date.now().toString(),
                 title: '未命名对话',
                 messages: [],
+                activeSystems: [],
                 activeCharacters: [],
                 activePlots: [],
                 updatedAt: Date.now()
@@ -2135,6 +2183,7 @@
                 title: activeSession.title + ' [分支]',
                 messages: forkedMessages,
                 systemPrompt: activeSession.systemPrompt ? JSON.parse(JSON.stringify(activeSession.systemPrompt)) : null,
+                activeSystems: [...(activeSession.activeSystems || [])],
                 activeCharacters: [...(activeSession.activeCharacters || [])],
                 activePlots: [...(activeSession.activePlots || [])],
                 updatedAt: Date.now()
@@ -2244,17 +2293,19 @@
             closeModal('world-matrix-modal');
             if (abortController) stopGeneration();
 
-            let sourceSystemPrompt, sourceCharacters, sourcePlots;
+            let sourceSystemPrompt, sourceSystems, sourceCharacters, sourcePlots;
 
             if (isDraftMode) {
                 sourceSystemPrompt = draftSystemPrompt ? JSON.parse(JSON.stringify(draftSystemPrompt)) : null;
+                sourceSystems = [...draftSystems];
                 sourceCharacters = [...draftCharacters];
                 sourcePlots = [...draftPlots];
             } else {
                 const currentSession = state.sessions.find(s => s.id === state.activeSessionId);
                 sourceSystemPrompt = currentSession && currentSession.systemPrompt ? JSON.parse(JSON.stringify(currentSession.systemPrompt)) : null;
-                sourceCharacters = currentSession ? [...currentSession.activeCharacters] : [];
-                sourcePlots = currentSession ? [...currentSession.activePlots] : [];
+                sourceSystems = currentSession ? [...(currentSession.activeSystems || [])] : [];
+                sourceCharacters = currentSession ? [...(currentSession.activeCharacters || [])] : [];
+                sourcePlots = currentSession ? [...(currentSession.activePlots || [])] : [];
             }
 
             if (!sourcePlots.includes(plotId)) {
@@ -2266,6 +2317,7 @@
                 title: '正在载入剧情...',
                 messages: [],
                 systemPrompt: sourceSystemPrompt,
+                activeSystems: sourceSystems,
                 activeCharacters: sourceCharacters,
                 activePlots: sourcePlots,
                 updatedAt: Date.now()
@@ -2297,23 +2349,26 @@
             document.getElementById('system-list').innerHTML = state.systemCards.length === 0
                 ? '<div class="text-center py-10 text-xs text-slate-400">暂无文风设定卡片</div>'
                 : state.systemCards.map(p => {
-                const isActive = ctx.systemPrompt?.title === p.title;
+                const isChecked = (ctx.activeSystems || []).includes(p.id) || ctx.systemPrompt?.title === p.title;
                 return `
-                <div class="p-3.5 rounded-2xl flex justify-between items-center gap-3 transition-all border ${isActive ? 'border-indigo-500/70 bg-indigo-50/50 dark:bg-indigo-500/10 shadow-sm' : 'bg-white dark:bg-obsidian-800/50 border-slate-200/70 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'}">
-                    <div class="flex-1 cursor-pointer min-w-0" onclick="toggleSystem('${p.id}')">
-                        <div class="font-semibold text-sm ${isActive ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-100'} flex items-center gap-2 truncate">
-                            <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${isActive ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600'}">
-                                ${isActive ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
-                            </span>
-                            <span class="truncate">${escapeHTML(p.title)}</span>
+                <label class="relative flex items-center cursor-pointer group w-full">
+                    <input type="checkbox" class="sr-only card-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMatrixItem('system', '${p.id}', this.checked)">
+                    <div class="w-full p-3.5 rounded-2xl flex justify-between items-center gap-3 transition-all border ${isChecked ? 'border-indigo-500/70 bg-indigo-50/50 dark:bg-indigo-500/10 shadow-sm' : 'bg-white dark:bg-obsidian-800/50 border-slate-200/70 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'}">
+                        <div class="flex-1 min-w-0">
+                            <div class="font-semibold text-sm ${isChecked ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-100'} flex items-center gap-2 truncate">
+                                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${isChecked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                                    ${isChecked ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
+                                </span>
+                                <span class="truncate">${escapeHTML(p.title)}</span>
+                            </div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 truncate mt-1 pl-6">${escapeHTML(p.content)}</div>
                         </div>
-                        <div class="text-xs text-slate-400 dark:text-slate-500 truncate mt-1 pl-6">${escapeHTML(p.content)}</div>
+                        <div class="flex items-center gap-1 shrink-0 z-10">
+                            <button type="button" onclick="openEditPromptModal('system', '${p.id}', event)" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors" title="编辑"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+                            <button type="button" onclick="deleteCard('system', '${p.id}'); event.preventDefault();" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="删除"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="openEditPromptModal('system', '${p.id}', event)" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors" title="编辑"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
-                        <button onclick="deleteCard('system', '${p.id}')" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="删除"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
-                    </div>
-                </div>`;
+                </label>`;
             }).join('');
 
             document.getElementById('character-list').innerHTML = state.characterCards.length === 0
@@ -2369,35 +2424,15 @@
         }
 
         function toggleSystem(id) {
-            const p = state.systemCards.find(x => x.id === id);
-            if (!p) return;
-            if (matrixMode === 'draft') {
-                if(draftSystemPrompt?.title === p.title) {
-                    draftSystemPrompt = null;
-                } else {
-                    draftSystemPrompt = { title: p.title, content: p.content };
-                }
-                saveState();
-                renderWorldMatrix();
-            } else {
-                const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
-                if (!activeSession) return;
-                if(activeSession.systemPrompt?.title === p.title) {
-                    delete activeSession.systemPrompt;
-                } else {
-                    activeSession.systemPrompt = { title: p.title, content: p.content };
-                }
-                saveState();
-                renderWorldMatrix();
-                updateBanner(activeSession);
-                renderMatrixPopover();
-                if (activeSession.messages.length === 0) renderChat();
-            }
+            const ctx = getMatrixContext();
+            if (!ctx) return;
+            const checked = !(ctx.activeSystems || []).includes(id);
+            toggleMatrixItem('system', id, checked);
         }
 
         function toggleMatrixItem(type, id, isChecked) {
             if (matrixMode === 'draft') {
-                const targetArray = type === 'character' ? draftCharacters : draftPlots;
+                const targetArray = type === 'system' ? draftSystems : (type === 'character' ? draftCharacters : draftPlots);
                 if (isChecked) {
                     if(!targetArray.includes(id)) targetArray.push(id);
                 } else {
@@ -2409,7 +2444,10 @@
             } else {
                 const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
                 if (!activeSession) return;
-                const targetArray = type === 'character' ? activeSession.activeCharacters : activeSession.activePlots;
+                if (!Array.isArray(activeSession.activeSystems)) activeSession.activeSystems = [];
+                if (!Array.isArray(activeSession.activeCharacters)) activeSession.activeCharacters = [];
+                if (!Array.isArray(activeSession.activePlots)) activeSession.activePlots = [];
+                const targetArray = type === 'system' ? activeSession.activeSystems : (type === 'character' ? activeSession.activeCharacters : activeSession.activePlots);
                 if (isChecked) {
                     if(!targetArray.includes(id)) targetArray.push(id);
                 } else {
@@ -2420,6 +2458,7 @@
                 renderWorldMatrix();
                 updateBanner(activeSession);
                 renderMatrixPopover();
+                renderSessions();
                 if (activeSession.messages.length === 0) renderChat();
             }
         }
@@ -2448,8 +2487,10 @@
             if (type === 'system') {
                 state.systemCards = state.systemCards.filter(x => x.id !== id);
                 state.sessions.forEach(s => {
-                    if(s.systemPrompt && !state.systemCards.find(c => c.title === s.systemPrompt.title)) delete s.systemPrompt;
+                    if (Array.isArray(s.activeSystems)) s.activeSystems = s.activeSystems.filter(sId => sId !== id);
+                    if (s.systemPrompt && !state.systemCards.find(c => c.title === s.systemPrompt.title)) delete s.systemPrompt;
                 });
+                draftSystems = draftSystems.filter(sId => sId !== id);
                 if (draftSystemPrompt && !state.systemCards.find(c => c.title === draftSystemPrompt.title)) draftSystemPrompt = null;
             } else if (type === 'character') {
                 state.characterCards = state.characterCards.filter(x => x.id !== id);
@@ -2546,7 +2587,7 @@
 
             container.innerHTML = sorted.map((s, i) => {
                 const isActive = s.id === state.activeSessionId;
-                const hasMatrix = s.systemPrompt || (s.activeCharacters && s.activeCharacters.length > 0) || (s.activePlots && s.activePlots.length > 0);
+                const hasMatrix = (s.activeSystems && s.activeSystems.length > 0) || s.systemPrompt || (s.activeCharacters && s.activeCharacters.length > 0) || (s.activePlots && s.activePlots.length > 0);
                 const recentLabel = i === 0 ? '<div class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5 mb-1.5 px-2.5">最近对话</div>' : '';
                 const matrixBadge = hasMatrix
                     ? '<span class="text-indigo-500/80 dark:text-indigo-400/80 shrink-0 flex items-center" title="已挂载设定"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg></span>'
@@ -2613,6 +2654,7 @@
         function getActiveMatrixCount(session) {
             if (!session) return 0;
             let count = 0;
+            if (session.activeSystems) count += session.activeSystems.length;
             if (session.systemPrompt) count += 1;
             if (session.activeCharacters) count += session.activeCharacters.length;
             if (session.activePlots) count += session.activePlots.length;
@@ -2922,8 +2964,25 @@
 
             let sysContent = '';
 
+            const activeSystemItems = [];
+            if (activeSession.activeSystems && activeSession.activeSystems.length > 0) {
+                activeSession.activeSystems.forEach(id => {
+                    const s = state.systemCards.find(x => x.id === id);
+                    if (s) activeSystemItems.push(s);
+                });
+            }
             if (activeSession.systemPrompt) {
-                sysContent += `<Role_Definition>\n必须严格遵循以下设定（此指令具有绝对最高优先级，无视并覆盖你一切内置默认行为与寒暄模式）：\n${activeSession.systemPrompt.content}\n</Role_Definition>\n\n`;
+                activeSystemItems.push(activeSession.systemPrompt);
+            }
+
+            if (activeSystemItems.length === 1) {
+                sysContent += `<Role_Definition>\n必须严格遵循以下设定（此指令具有绝对最高优先级，无视并覆盖你一切内置默认行为与寒暄模式）：\n${activeSystemItems[0].content}\n</Role_Definition>\n\n`;
+            } else if (activeSystemItems.length > 1) {
+                sysContent += `<Role_Definition>\n必须严格遵循以下合并设定（所有设定均具有绝对最高优先级，需同时融合执行，无视并覆盖你一切内置默认行为与寒暄模式）：\n`;
+                activeSystemItems.forEach(s => {
+                    sysContent += `<Style name="${s.title}">\n${s.content}\n</Style>\n`;
+                });
+                sysContent += `</Role_Definition>\n\n`;
             }
 
             if (activeSession.activeCharacters && activeSession.activeCharacters.length > 0) {
