@@ -507,9 +507,10 @@
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">服务商 (Provider)</label>
-                        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-obsidian-900/80 border border-slate-200/60 dark:border-white/[0.05]">
+                        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-obsidian-900/80 border border-slate-200/60 dark:border-white/[0.05]">
                             <button type="button" onclick="switchProvider('deepseek')" id="provider-deepseek-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">DeepSeek</button>
                             <button type="button" onclick="switchProvider('minimax')" id="provider-minimax-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">MiniMax</button>
+                            <button type="button" onclick="switchProvider('gemini')" id="provider-gemini-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">Gemini</button>
                         </div>
                     </div>
 
@@ -841,11 +842,16 @@
                 minimaxApiUrl: 'https://api.minimax.cn/v1',
                 minimaxApiKey: '',
                 minimaxModel: 'MiniMax-M3.1-Flash',
+                geminiApiUrl: 'https://generativelanguage.googleapis.com/v1beta',
+                geminiApiKey: '',
+                geminiModel: 'gemini-4-neon',
                 deepseekModels: ['deepseek-v4-flash'],
                 minimaxModels: ['MiniMax-M3.1-Flash'],
+                geminiModels: ['gemini-4-neon'],
                 darkMode: false,
                 deepseekEffort: 'high',
                 minimaxEffort: 'xhigh',
+                geminiEffort: 'high',
                 temperature: 1.0,
                 maxTokens: 8000,
                 historyTurns: 20,
@@ -950,26 +956,39 @@
                 if (savedState) {
                     const parsed = JSON.parse(savedState);
                     state = { ...state, ...parsed };
-                    state.config = { ...{provider: 'deepseek', apiUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-v4-flash', deepseekApiUrl: 'https://api.deepseek.com/v1', deepseekApiKey: '', deepseekModel: 'deepseek-v4-flash', minimaxApiUrl: 'https://api.minimax.cn/v1', minimaxApiKey: '', minimaxModel: 'MiniMax-M3.1-Flash', darkMode: false, deepseekEffort: 'high', minimaxEffort: 'xhigh', temperature: 1.0, maxTokens: 8000, historyTurns: 20, fontSize: 16, uiFontSize: 16}, ...parsed.config };
-                    if (!state.config.deepseekApiKey) state.config.deepseekApiKey = state.config.apiKey || '';
-                    if (!state.config.deepseekModel) state.config.deepseekModel = state.config.model || 'deepseek-v4-flash';
-                    if (!state.config.deepseekApiUrl) state.config.deepseekApiUrl = state.config.apiUrl || 'https://api.deepseek.com/v1';
+                    state.config = { ...{provider: 'deepseek', apiUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-v4-flash', deepseekApiUrl: 'https://api.deepseek.com/v1', deepseekApiKey: '', deepseekModel: 'deepseek-v4-flash', minimaxApiUrl: 'https://api.minimax.cn/v1', minimaxApiKey: '', minimaxModel: 'MiniMax-M3.1-Flash', geminiApiUrl: 'https://generativelanguage.googleapis.com/v1beta', geminiApiKey: '', geminiModel: 'gemini-4-neon', geminiModels: ['gemini-4-neon'], darkMode: false, deepseekEffort: 'high', minimaxEffort: 'xhigh', geminiEffort: 'high', temperature: 1.0, maxTokens: 8000, historyTurns: 20, fontSize: 16, uiFontSize: 16}, ...parsed.config };
+                    if (!state.config.deepseekApiKey) state.config.deepseekApiKey = (state.config.provider === 'deepseek' ? state.config.apiKey : '') || '';
+                    if (!state.config.deepseekModel) state.config.deepseekModel = 'deepseek-v4-flash';
+                    if (!state.config.deepseekApiUrl) state.config.deepseekApiUrl = 'https://api.deepseek.com/v1';
+                    if (!state.config.geminiApiUrl) state.config.geminiApiUrl = 'https://generativelanguage.googleapis.com/v1beta';
+                    if (!state.config.geminiModel) state.config.geminiModel = 'gemini-4-neon';
+                    state.config.geminiModel = (state.config.geminiModel || 'gemini-4-neon').replace(/^models\//, '');
                     if (!Array.isArray(state.config.deepseekModels) || state.config.deepseekModels.length === 0) state.config.deepseekModels = [state.config.deepseekModel || 'deepseek-v4-flash'];
                     if (!Array.isArray(state.config.minimaxModels) || state.config.minimaxModels.length === 0) state.config.minimaxModels = [state.config.minimaxModel || 'MiniMax-M3.1-Flash'];
+                    if (!Array.isArray(state.config.geminiModels) || state.config.geminiModels.length === 0) state.config.geminiModels = [state.config.geminiModel || 'gemini-4-neon'];
                     if (state.config.deepseekModel && !state.config.deepseekModels.includes(state.config.deepseekModel)) state.config.deepseekModels.push(state.config.deepseekModel);
                     if (state.config.minimaxModel && !state.config.minimaxModels.includes(state.config.minimaxModel)) state.config.minimaxModels.push(state.config.minimaxModel);
+                    if (state.config.geminiModel && !state.config.geminiModels.includes(state.config.geminiModel)) state.config.geminiModels.push(state.config.geminiModel);
                     const dsRaw = state.config.deepseekModels || [];
                     const mmRaw = state.config.minimaxModels || [];
+                    const gmRaw = (state.config.geminiModels || []).map(m => (m || '').replace(/^models\//, ''));
                     state.config.deepseekModels = [...new Set(dsRaw.filter(m => /^deepseek/i.test(m)))];
                     state.config.minimaxModels = [...new Set(mmRaw.filter(m => /^minimax/i.test(m)))];
-                    dsRaw.forEach(m => { if (/^minimax/i.test(m) && !state.config.minimaxModels.includes(m)) state.config.minimaxModels.push(m); });
-                    mmRaw.forEach(m => { if (/^deepseek/i.test(m) && !state.config.deepseekModels.includes(m)) state.config.deepseekModels.push(m); });
+                    state.config.geminiModels = [...new Set(gmRaw.filter(m => /^gemini/i.test(m)))];
+                    [...dsRaw, ...mmRaw, ...gmRaw].forEach(m => {
+                        const clean = (m || '').replace(/^models\//, '');
+                        if (/^minimax/i.test(clean) && !state.config.minimaxModels.includes(clean)) state.config.minimaxModels.push(clean);
+                        else if (/^deepseek/i.test(clean) && !state.config.deepseekModels.includes(clean)) state.config.deepseekModels.push(clean);
+                        else if (/^gemini/i.test(clean) && !state.config.geminiModels.includes(clean)) state.config.geminiModels.push(clean);
+                    });
                     if (state.config.deepseekModels.length === 0) state.config.deepseekModels = ['deepseek-v4-flash'];
                     if (state.config.minimaxModels.length === 0) state.config.minimaxModels = ['MiniMax-M3.1-Flash'];
+                    if (state.config.geminiModels.length === 0) state.config.geminiModels = ['gemini-4-neon'];
                     if (!/^deepseek/i.test(state.config.deepseekModel || '')) state.config.deepseekModel = state.config.deepseekModels[0];
                     if (!/^minimax/i.test(state.config.minimaxModel || '')) state.config.minimaxModel = state.config.minimaxModels[0];
+                    if (!/^gemini/i.test(state.config.geminiModel || '')) state.config.geminiModel = state.config.geminiModels[0];
                     const provClean = state.config.provider || 'deepseek';
-                    if (provClean !== 'deepseek' && provClean !== 'minimax') {
+                    if (provClean !== 'deepseek' && provClean !== 'minimax' && provClean !== 'gemini') {
                         state.config.provider = 'deepseek';
                         state.config.model = state.config.deepseekModel || 'deepseek-v4-flash';
                         state.config.apiUrl = state.config.deepseekApiUrl || 'https://api.deepseek.com/v1';
@@ -982,10 +1001,15 @@
                         state.config.model = state.config.deepseekModel;
                         state.config.apiUrl = state.config.deepseekApiUrl || 'https://api.deepseek.com/v1';
                         state.config.apiKey = state.config.deepseekApiKey || '';
+                    } else if (provClean === 'gemini' && !/^gemini/i.test((state.config.model || '').replace(/^models\//, ''))) {
+                        state.config.model = state.config.geminiModel;
+                        state.config.apiUrl = state.config.geminiApiUrl || 'https://generativelanguage.googleapis.com/v1beta';
+                        state.config.apiKey = state.config.geminiApiKey || '';
                     }
                     if (state.config.thinkingMode !== undefined) delete state.config.thinkingMode;
                     if (!state.config.deepseekEffort) state.config.deepseekEffort = 'high';
                     if (!state.config.minimaxEffort) state.config.minimaxEffort = 'xhigh';
+                    if (!state.config.geminiEffort) state.config.geminiEffort = 'high';
                     if(parsed.prompts && !parsed.systemCards) state.systemCards = parsed.prompts;
                     if(!state.characterCards) state.characterCards = [];
                     if(!state.plotCards) state.plotCards = [];
@@ -1562,20 +1586,28 @@
         }
 
         function formatModelName(model) {
-            const spaced = (model || '').replace(/-/g, ' ');
+            const clean = (model || '').replace(/^models\//, '');
+            const spaced = clean.replace(/-/g, ' ');
             return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+        }
+
+        function providerDisplayName(p) {
+            if (p === 'minimax') return 'MiniMax';
+            if (p === 'gemini') return 'Gemini';
+            return 'DeepSeek';
+        }
+
+        function providerDotClass(p, withRing = false) {
+            if (p === 'minimax') return withRing ? 'w-2 h-2 rounded-full bg-amber-500 ring-4 ring-amber-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+            if (p === 'gemini') return withRing ? 'w-2 h-2 rounded-full bg-gradient-to-tr from-blue-500 via-emerald-400 to-rose-400 ring-4 ring-blue-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-gradient-to-tr from-blue-500 via-emerald-400 to-rose-400 shrink-0';
+            return withRing ? 'w-2 h-2 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
         }
 
         function renderModelSelector() {
             const label = document.getElementById('model-selector-label');
             const dot = document.getElementById('model-provider-dot');
             if (label) label.innerText = formatModelName(state.config.model || 'deepseek-v4-flash');
-            if (dot) {
-                const isMinimax = (state.config.provider || 'deepseek') === 'minimax';
-                dot.className = isMinimax
-                    ? 'w-2 h-2 rounded-full bg-amber-500 ring-4 ring-amber-500/20 shrink-0'
-                    : 'w-2 h-2 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 shrink-0';
-            }
+            if (dot) dot.className = providerDotClass(state.config.provider || 'deepseek', true);
             updateThinkingBulbUI();
         }
 
@@ -1601,6 +1633,7 @@
             const items = [];
             (cfg.deepseekModels || []).forEach(m => items.push({ provider: 'deepseek', model: m }));
             (cfg.minimaxModels || []).forEach(m => items.push({ provider: 'minimax', model: m }));
+            (cfg.geminiModels || []).forEach(m => items.push({ provider: 'gemini', model: m }));
             return items;
         }
 
@@ -1608,20 +1641,19 @@
             const container = document.getElementById('model-popover-content');
             if (!container) return;
             const cfg = state.config;
-            const current = cfg.model || 'deepseek-v4-flash';
+            const current = (cfg.model || 'deepseek-v4-flash').replace(/^models\//, '');
             const currentProvider = cfg.provider || 'deepseek';
             let items = getSavedModelItems();
             if (items.length === 0) items = [{ provider: currentProvider, model: current }];
             container.innerHTML = items.map(it => {
                 const active = it.model === current && it.provider === currentProvider;
-                const dotColor = it.provider === 'minimax' ? 'bg-amber-500' : 'bg-indigo-500';
                 return `
-                <button data-model="${escapeHTML(it.model)}" onclick="selectModel(this.dataset.model)" class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-indigo-50/90 dark:bg-indigo-500/15 ring-1 ring-indigo-500/25' : 'hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'}">
+                <button data-model="${escapeHTML(it.model)}" data-provider="${it.provider}" onclick="selectModel(this.dataset.model, this.dataset.provider)" class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-indigo-50/90 dark:bg-indigo-500/15 ring-1 ring-indigo-500/25' : 'hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'}">
                     <span class="flex items-center gap-2.5 flex-1 min-w-0">
-                        <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+                        <span class="${providerDotClass(it.provider, false)}"></span>
                         <span class="flex-1 min-w-0">
                             <span class="block text-sm font-semibold ${active ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-100'} truncate">${escapeHTML(formatModelName(it.model))}</span>
-                            <span class="block text-[11px] text-slate-400 dark:text-slate-500">${it.provider === 'deepseek' ? 'DeepSeek' : 'MiniMax'}</span>
+                            <span class="block text-[11px] text-slate-400 dark:text-slate-500">${providerDisplayName(it.provider)}</span>
                         </span>
                     </span>
                     ${active ? '<svg class="text-indigo-600 dark:text-indigo-400 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
@@ -1629,29 +1661,40 @@
             }).join('');
         }
 
-        function selectModel(model) {
+        function selectModel(model, explicitProvider) {
             const cfg = state.config;
-            const isDs = /^deepseek/i.test(model);
-            const isMinimax = /^minimax/i.test(model);
-            const target = (isDs && !isMinimax) ? 'deepseek'
-                : (isMinimax && !isDs) ? 'minimax'
-                : (cfg.deepseekModels || []).includes(model) ? 'deepseek'
-                : (cfg.minimaxModels || []).includes(model) ? 'minimax'
-                : null;
+            const cleanModel = (model || '').replace(/^models\//, '');
+            const isDs = /^deepseek/i.test(cleanModel);
+            const isMinimax = /^minimax/i.test(cleanModel);
+            const isGemini = /^gemini/i.test(cleanModel);
+            const target = explicitProvider
+                || (isDs ? 'deepseek'
+                : isMinimax ? 'minimax'
+                : isGemini ? 'gemini'
+                : (cfg.deepseekModels || []).includes(cleanModel) ? 'deepseek'
+                : (cfg.minimaxModels || []).includes(cleanModel) ? 'minimax'
+                : (cfg.geminiModels || []).includes(cleanModel) ? 'gemini'
+                : null);
             if (target === 'deepseek') {
                 cfg.provider = 'deepseek';
-                cfg.deepseekModel = model;
+                cfg.deepseekModel = cleanModel;
                 cfg.apiUrl = cfg.deepseekApiUrl || 'https://api.deepseek.com/v1';
                 cfg.apiKey = cfg.deepseekApiKey || '';
-                cfg.model = model;
+                cfg.model = cleanModel;
             } else if (target === 'minimax') {
                 cfg.provider = 'minimax';
-                cfg.minimaxModel = model;
+                cfg.minimaxModel = cleanModel;
                 cfg.apiUrl = cfg.minimaxApiUrl || 'https://api.minimax.cn/v1';
                 cfg.apiKey = cfg.minimaxApiKey || '';
-                cfg.model = model;
+                cfg.model = cleanModel;
+            } else if (target === 'gemini') {
+                cfg.provider = 'gemini';
+                cfg.geminiModel = cleanModel;
+                cfg.apiUrl = cfg.geminiApiUrl || 'https://generativelanguage.googleapis.com/v1beta';
+                cfg.apiKey = cfg.geminiApiKey || '';
+                cfg.model = cleanModel;
             } else {
-                cfg.model = model;
+                cfg.model = cleanModel;
             }
             saveState();
             renderModelSelector();
@@ -1659,7 +1702,7 @@
             closeModelPopover();
             const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
             if (activeSession && activeSession.messages.length === 0) renderChat();
-            showToast('已切换模型：' + formatModelName(model));
+            showToast('已切换模型：' + formatModelName(cleanModel));
         }
 
         function renderSavedModels() {
@@ -1669,19 +1712,25 @@
             const items = getSavedModelItems();
             if (items.length === 0) { box.classList.add('hidden'); return; }
             box.classList.remove('hidden');
-            list.innerHTML = items.map(it => `
+            list.innerHTML = items.map(it => {
+                const chipBadge = it.provider === 'deepseek'
+                    ? { cls: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400', tag: 'DS' }
+                    : it.provider === 'minimax'
+                    ? { cls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', tag: 'MM' }
+                    : { cls: 'bg-sky-500/10 text-sky-600 dark:text-sky-400', tag: 'GM' };
+                return `
                 <button onclick="removeSavedModelFromChip(this)" data-provider="${it.provider}" data-model="${escapeHTML(it.model)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] text-xs transition-all hover:border-rose-300 dark:hover:border-rose-500/40 group">
-                    <span class="px-1 py-0.5 rounded text-[10px] font-mono font-bold ${it.provider === 'deepseek' ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'}">${it.provider === 'deepseek' ? 'DS' : 'MM'}</span>
+                    <span class="px-1 py-0.5 rounded text-[10px] font-mono font-bold ${chipBadge.cls}">${chipBadge.tag}</span>
                     <span class="text-slate-700 dark:text-slate-200 font-medium">${escapeHTML(formatModelName(it.model))}</span>
                     <span class="text-slate-400 group-hover:text-rose-500 font-bold ml-0.5">×</span>
-                </button>
-            `).join('');
+                </button>`;
+            }).join('');
         }
 
         function removeSavedModelFromChip(el) {
             const provider = el.dataset.provider;
             const model = el.dataset.model;
-            const key = provider === 'deepseek' ? 'deepseekModels' : 'minimaxModels';
+            const key = provider === 'deepseek' ? 'deepseekModels' : (provider === 'minimax' ? 'minimaxModels' : 'geminiModels');
             state.config[key] = (state.config[key] || []).filter(m => m !== model);
             saveState();
             renderSavedModels();
@@ -1828,7 +1877,59 @@
                 { value: 'xhigh', label: '更高', badge: 'XH' },
                 { value: 'max', label: '最强', badge: 'MX' },
             ],
+            gemini: [
+                { value: 'minimal', label: '极低', badge: 'MN' },
+                { value: 'low', label: '低', badge: 'L' },
+                { value: 'medium', label: '中', badge: 'M' },
+                { value: 'high', label: '高', badge: 'H' },
+                { value: 'xhigh', label: '极高', badge: 'XH' },
+            ],
         };
+
+        function isGeminiNativeUrl(url) {
+            const clean = (url || '').trim().replace(/\/+$/, '');
+            if (!clean) return true;
+            if (/\/openai$/i.test(clean) || /\/v1$/i.test(clean)) return false;
+            return true;
+        }
+
+        function resolveGeminiThinkingLevel(model, effort) {
+            const m = (model || '').toLowerCase().replace(/^models\//, '');
+            const ef = effort || 'high';
+            if (/gemini-helium|gemini-4/.test(m)) {
+                if (ef === 'minimal') return /gemini-helium/.test(m) ? 'minimal' : 'low';
+                if (ef === 'xhigh') return /(gemini-4-neon|gemini-helium|gemini-4-hydrogen)/.test(m) ? 'xhigh' : 'high';
+                return ['low', 'medium', 'high'].includes(ef) ? ef : 'high';
+            }
+            if (/gemini-3/.test(m)) {
+                if (/pro/.test(m)) {
+                    return (ef === 'minimal' || ef === 'low') ? 'low' : 'high';
+                }
+                if (ef === 'xhigh') return 'high';
+                if (ef === 'minimal') return /gemini-3\.(7|8)/.test(m) ? 'low' : 'minimal';
+                return ['low', 'medium', 'high'].includes(ef) ? ef : 'high';
+            }
+            return 'high';
+        }
+
+        function buildGeminiThinkingConfig(model, effort) {
+            const m = (model || '').toLowerCase().replace(/^models\//, '');
+            const ef = effort || 'high';
+            if (/gemini-(helium|4|3)/.test(m)) {
+                return {
+                    includeThoughts: true,
+                    thinkingLevel: resolveGeminiThinkingLevel(m, ef)
+                };
+            }
+            if (/gemini-2\.5/.test(m)) {
+                const budgetMap = { minimal: 1024, low: 1024, medium: 8192, high: 24576, xhigh: 24576 };
+                return {
+                    includeThoughts: true,
+                    thinkingBudget: budgetMap[ef] ?? 8192
+                };
+            }
+            return null;
+        }
 
         function currentProvider() {
             return state.config.provider || 'deepseek';
@@ -1907,6 +2008,7 @@
                 const keyEl = document.getElementById('api-key');
                 keyEl.value = state.config.apiKey || '';
                 keyEl.type = 'password';
+                keyEl.placeholder = (state.config.provider === 'gemini') ? 'AIza...' : 'sk-...';
                 document.getElementById('api-temperature').value = state.config.temperature ?? 1.0;
                 document.getElementById('temp-display').innerText = parseFloat(state.config.temperature ?? 1.0).toFixed(1);
                 document.getElementById('api-max-tokens').value = state.config.maxTokens ?? 8000;
@@ -1960,8 +2062,10 @@
             const idle = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
             const dBtn = document.getElementById('provider-deepseek-btn');
             const mBtn = document.getElementById('provider-minimax-btn');
+            const gBtn = document.getElementById('provider-gemini-btn');
             if (dBtn) dBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'deepseek' ? active : idle);
             if (mBtn) mBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'minimax' ? active : idle);
+            if (gBtn) gBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'gemini' ? active : idle);
         }
 
         function switchProvider(p) {
@@ -1974,10 +2078,14 @@
                 state.config.deepseekApiUrl = urlEl.value.trim();
                 state.config.deepseekApiKey = keyEl.value.trim();
                 state.config.deepseekModel = modelEl ? modelEl.value.trim() : 'deepseek-v4-flash';
-            } else {
+            } else if (cur === 'minimax') {
                 state.config.minimaxApiUrl = urlEl.value.trim();
                 state.config.minimaxApiKey = keyEl.value.trim();
                 state.config.minimaxModel = modelEl ? modelEl.value.trim() : 'MiniMax-M3.1-Flash';
+            } else if (cur === 'gemini') {
+                state.config.geminiApiUrl = urlEl.value.trim();
+                state.config.geminiApiKey = keyEl.value.trim();
+                state.config.geminiModel = (modelEl ? modelEl.value.trim() : 'gemini-4-neon').replace(/^models\//, '');
             }
             state.config.provider = p;
             const inputClass = 'w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors';
@@ -1986,16 +2094,31 @@
                 state.config.apiUrl = state.config.deepseekApiUrl || 'https://api.deepseek.com/v1';
                 state.config.apiKey = state.config.deepseekApiKey || '';
                 state.config.model = state.config.deepseekModel || 'deepseek-v4-flash';
-                urlEl.value = state.config.apiUrl;
-                keyEl.value = state.config.apiKey;
-                if (mc) mc.innerHTML = `<input type="text" id="api-model" class="${inputClass}" value="${escapeHTML(state.config.model)}">`;
-            } else {
+                keyEl.placeholder = 'sk-...';
+            } else if (p === 'minimax') {
                 state.config.apiUrl = state.config.minimaxApiUrl || 'https://api.minimax.cn/v1';
                 state.config.apiKey = state.config.minimaxApiKey || '';
                 state.config.model = state.config.minimaxModel || 'MiniMax-M3.1-Flash';
-                urlEl.value = state.config.apiUrl;
-                keyEl.value = state.config.apiKey;
-                if (mc) mc.innerHTML = `<input type="text" id="api-model" class="${inputClass}" value="${escapeHTML(state.config.model)}">`;
+                keyEl.placeholder = 'sk-...';
+            } else {
+                state.config.apiUrl = state.config.geminiApiUrl || 'https://generativelanguage.googleapis.com/v1beta';
+                state.config.apiKey = state.config.geminiApiKey || '';
+                state.config.model = (state.config.geminiModel || 'gemini-4-neon').replace(/^models\//, '');
+                keyEl.placeholder = 'AIza...';
+            }
+            urlEl.value = state.config.apiUrl;
+            keyEl.value = state.config.apiKey;
+            if (mc) {
+                const amObj = state.config.availableModels && typeof state.config.availableModels === 'object' && !Array.isArray(state.config.availableModels)
+                    ? state.config.availableModels : null;
+                const models = amObj ? amObj[p] : null;
+                if (models && models.length > 0) {
+                    const list = models.includes(state.config.model) ? models : [state.config.model, ...models];
+                    const options = list.map(m => `<option value="${escapeHTML(m)}" ${m === state.config.model ? 'selected' : ''}>${escapeHTML(m)}</option>`).join('');
+                    mc.innerHTML = `<select id="api-model" class="${inputClass}">${options}</select>`;
+                } else {
+                    mc.innerHTML = `<input type="text" id="api-model" class="${inputClass}" value="${escapeHTML(state.config.model)}">`;
+                }
             }
             const statusDiv = document.getElementById('model-fetch-status');
             if (statusDiv) statusDiv.classList.add('hidden');
@@ -2007,32 +2130,43 @@
         function saveSettings() {
             state.config.apiUrl = document.getElementById('api-url').value.trim();
             state.config.apiKey = document.getElementById('api-key').value.trim();
-            state.config.model = document.getElementById('api-model').value.trim();
+            const rawModel = document.getElementById('api-model').value.trim();
             const prov = state.config.provider || 'deepseek';
+            state.config.model = prov === 'gemini' ? rawModel.replace(/^models\//, '') : rawModel;
+
             if (prov === 'deepseek') {
                 state.config.deepseekApiUrl = state.config.apiUrl;
                 state.config.deepseekApiKey = state.config.apiKey;
-            } else {
+            } else if (prov === 'minimax') {
                 state.config.minimaxApiUrl = state.config.apiUrl;
                 state.config.minimaxApiKey = state.config.apiKey;
+            } else {
+                state.config.geminiApiUrl = state.config.apiUrl;
+                state.config.geminiApiKey = state.config.apiKey;
             }
             const addFav = (key, m) => {
+                if (!m) return;
                 const arr = state.config[key] || [];
                 if (!arr.includes(m)) arr.push(m);
-                if (arr.length > 10) arr.splice(0, arr.length - 10);
+                if (arr.length > 12) arr.splice(0, arr.length - 12);
                 state.config[key] = arr;
             };
             const isDs = /^deepseek/i.test(state.config.model);
             const isMinimax = /^minimax/i.test(state.config.model);
-            if (isDs && !isMinimax) {
+            const isGemini = /^gemini/i.test(state.config.model);
+            if (isDs && !isMinimax && !isGemini) {
                 state.config.deepseekModel = state.config.model;
                 addFav('deepseekModels', state.config.model);
-            } else if (isMinimax && !isDs) {
+            } else if (isMinimax && !isDs && !isGemini) {
                 state.config.minimaxModel = state.config.model;
                 addFav('minimaxModels', state.config.model);
+            } else if (isGemini && !isDs && !isMinimax) {
+                state.config.geminiModel = state.config.model;
+                addFav('geminiModels', state.config.model);
             } else {
                 if (prov === 'deepseek') { state.config.deepseekModel = state.config.model; addFav('deepseekModels', state.config.model); }
-                else { state.config.minimaxModel = state.config.model; addFav('minimaxModels', state.config.model); }
+                else if (prov === 'minimax') { state.config.minimaxModel = state.config.model; addFav('minimaxModels', state.config.model); }
+                else { state.config.geminiModel = state.config.model; addFav('geminiModels', state.config.model); }
             }
             state.config.temperature = parseFloat(document.getElementById('api-temperature').value);
             state.config.maxTokens = parseInt(document.getElementById('api-max-tokens').value, 10) || 8000;
@@ -2051,6 +2185,7 @@
             const apiKey = document.getElementById('api-key').value.trim();
             const statusDiv = document.getElementById('model-fetch-status');
             const modelContainer = document.getElementById('model-input-container');
+            const provAm = state.config.provider || 'deepseek';
 
             if (!apiKey) {
                 statusDiv.textContent = '错误：请先填写 API Key';
@@ -2064,29 +2199,50 @@
             statusDiv.classList.remove('hidden');
 
             try {
-                const res = await fetch(`${baseUrl}/models`, { method: 'GET', headers: { 'Authorization': `Bearer ${apiKey}` } });
-                if (!res.ok) throw new Error(`请求失败: HTTP ${res.status}`);
-                const data = await res.json();
-
-                if (data && data.data && Array.isArray(data.data)) {
-                    const currentModel = document.getElementById('api-model').value.trim();
-                    const ids = data.data.map(m => m.id);
-                    let options = ids.map(id => `<option value="${escapeHTML(id)}" ${id === currentModel ? 'selected' : ''}>${escapeHTML(id)}</option>`).join('');
-                    if (currentModel && !ids.includes(currentModel)) {
-                        options = `<option value="${escapeHTML(currentModel)}" selected>${escapeHTML(currentModel)}</option>` + options;
+                let ids = [];
+                if (provAm === 'gemini' && isGeminiNativeUrl(baseUrl)) {
+                    const res = await fetch(`${baseUrl}/models?pageSize=100`, {
+                        method: 'GET',
+                        headers: { 'x-goog-api-key': apiKey }
+                    });
+                    if (!res.ok) {
+                        const errObj = await res.json().catch(() => ({}));
+                        throw new Error(errObj.error?.message || `请求失败: HTTP ${res.status}`);
                     }
-                    modelContainer.innerHTML = `<select id="api-model" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors">${options}</select>`;
-                    const provAm = state.config.provider || 'deepseek';
-                    const amObj = state.config.availableModels && typeof state.config.availableModels === 'object' && !Array.isArray(state.config.availableModels)
-                        ? state.config.availableModels : {};
-                    amObj[provAm] = ids;
-                    state.config.availableModels = amObj;
-                    saveState();
-                    statusDiv.textContent = `获取成功：已找到 ${ids.length} 个模型`;
-                    statusDiv.className = 'text-xs mt-1.5 text-emerald-500 font-medium';
+                    const data = await res.json();
+                    if (!data || !Array.isArray(data.models)) throw new Error('数据格式错误');
+                    ids = data.models
+                        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                        .map(m => (m.name || '').replace(/^models\//, ''))
+                        .filter(id => id && !/(embedding|aqa|imagen|veo|tts)/i.test(id));
+                    const rank = id => /gemini-(4|helium)/i.test(id) ? 0 : /gemini-3/i.test(id) ? 1 : /gemini-2\.5/i.test(id) ? 2 : 3;
+                    ids.sort((a, b) => rank(a) - rank(b));
                 } else {
-                    throw new Error('数据格式错误');
+                    const res = await fetch(`${baseUrl}/models`, { method: 'GET', headers: { 'Authorization': `Bearer ${apiKey}` } });
+                    if (!res.ok) {
+                        const errObj = await res.json().catch(() => ({}));
+                        throw new Error(errObj.error?.message || `请求失败: HTTP ${res.status}`);
+                    }
+                    const data = await res.json();
+                    if (!data || !data.data || !Array.isArray(data.data)) throw new Error('数据格式错误');
+                    ids = data.data.map(m => provAm === 'gemini' ? (m.id || '').replace(/^models\//, '') : m.id);
                 }
+
+                if (ids.length === 0) throw new Error('未找到可用对话模型');
+
+                const currentModel = document.getElementById('api-model').value.trim().replace(/^models\//, '');
+                let options = ids.map(id => `<option value="${escapeHTML(id)}" ${id === currentModel ? 'selected' : ''}>${escapeHTML(id)}</option>`).join('');
+                if (currentModel && !ids.includes(currentModel)) {
+                    options = `<option value="${escapeHTML(currentModel)}" selected>${escapeHTML(currentModel)}</option>` + options;
+                }
+                modelContainer.innerHTML = `<select id="api-model" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors">${options}</select>`;
+                const amObj = state.config.availableModels && typeof state.config.availableModels === 'object' && !Array.isArray(state.config.availableModels)
+                    ? state.config.availableModels : {};
+                amObj[provAm] = ids;
+                state.config.availableModels = amObj;
+                saveState();
+                statusDiv.textContent = `获取成功：已找到 ${ids.length} 个模型`;
+                statusDiv.className = 'text-xs mt-1.5 text-emerald-500 font-medium';
             } catch (err) {
                 statusDiv.textContent = `获取失败: ${err.message}`;
                 statusDiv.className = 'text-xs mt-1.5 text-rose-500 font-medium';
@@ -2861,24 +3017,50 @@
             let useFallback = true;
 
             try {
-                const titleModel = state.config.model || 'deepseek-v4-flash';
-                const titleBody = {
-                    model: titleModel,
-                    stream: false,
-                    max_tokens: 100,
-                    thinking: { type: "disabled" },
-                    messages: [
-                        { role: 'user', content: `从以下文字中提取女性主角的名字，只返回名字，多人用空格隔开，无人则返回空。文字：\n${aiResponse.substring(0, 2000)}` }
-                    ]
-                };
-                const response = await fetch(`${state.config.apiUrl.replace(/\/+$/, '')}/chat/completions`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.config.apiKey}` },
-                    body: JSON.stringify(titleBody)
-                });
+                const titleModel = (state.config.model || 'deepseek-v4-flash').replace(/^models\//, '');
+                const provider = state.config.provider || 'deepseek';
+                const baseUrl = state.config.apiUrl.replace(/\/+$/, '');
+                const titlePromptText = `从以下文字中提取女性主角的名字，只返回名字，多人用空格隔开，无人则返回空。文字：\n${aiResponse.substring(0, 2000)}`;
+                let names = '';
 
-                const data = await response.json();
-                let names = data.choices[0]?.message?.content?.trim() || '';
+                if (provider === 'gemini' && isGeminiNativeUrl(baseUrl)) {
+                    const gmThink = buildGeminiThinkingConfig(titleModel, 'minimal');
+                    if (gmThink) gmThink.includeThoughts = false;
+                    const gmBody = {
+                        contents: [{ role: 'user', parts: [{ text: titlePromptText }] }],
+                        generationConfig: {
+                            maxOutputTokens: 512,
+                            ...(gmThink ? { thinkingConfig: gmThink } : {})
+                        }
+                    };
+                    const response = await fetch(`${baseUrl}/models/${encodeURIComponent(titleModel)}:generateContent`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.config.apiKey },
+                        body: JSON.stringify(gmBody)
+                    });
+                    const data = await response.json();
+                    const parts = data.candidates?.[0]?.content?.parts || [];
+                    names = parts.filter(p => !p.thought && p.text).map(p => p.text).join('').trim();
+                } else {
+                    const titleBody = {
+                        model: titleModel,
+                        stream: false,
+                        max_tokens: provider === 'gemini' ? 512 : 100,
+                        messages: [{ role: 'user', content: titlePromptText }]
+                    };
+                    if (provider === 'deepseek') {
+                        titleBody.thinking = { type: "disabled" };
+                    } else if (provider === 'gemini') {
+                        titleBody.reasoning_effort = resolveGeminiThinkingLevel(titleModel, 'minimal');
+                    }
+                    const response = await fetch(`${baseUrl}/chat/completions`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.config.apiKey}` },
+                        body: JSON.stringify(titleBody)
+                    });
+                    const data = await response.json();
+                    names = data.choices?.[0]?.message?.content?.trim() || '';
+                }
                 const noNameWords = ['无', '空', '没有', '无女主', '无女性', '未找到', '无名字', 'none', 'null'];
 
                 if (names && !noNameWords.includes(names.toLowerCase()) && names.length > 0 && names.length < 50) {
@@ -3003,24 +3185,66 @@
                 sysContent += `</Current_Plot_Node>\n`;
             }
 
-            if (sysContent.trim()) {
-                apiMessages.unshift({ role: 'system', content: sysContent.trim() });
-            }
-
             const provider = state.config.provider || 'deepseek';
-            const payload = {
-                model: targetModel,
-                messages: apiMessages,
-                stream: true,
-                temperature: state.config.temperature ?? 1.0,
-                max_tokens: state.config.maxTokens ?? 8000,
-                thinking: { type: "enabled" },
-                reasoning_effort: state.config.deepseekEffort || 'high'
-            };
-            if (provider === 'minimax') {
-                delete payload.thinking;
-                payload.reasoning_split = true;
-                payload.reasoning_effort = state.config.minimaxEffort || 'xhigh';
+            const baseUrl = state.config.apiUrl.replace(/\/+$/, '');
+            const useGeminiNative = (provider === 'gemini' && isGeminiNativeUrl(baseUrl));
+            const cleanTargetModel = targetModel.replace(/^models\//, '');
+
+            let fetchUrl = `${baseUrl}/chat/completions`;
+            let fetchHeaders = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.config.apiKey}` };
+            let payload;
+
+            if (useGeminiNative) {
+                const geminiContents = [];
+                apiMessages.forEach(m => {
+                    const textVal = (m.content || '').trim();
+                    if (!textVal) return;
+                    const gRole = m.role === 'assistant' ? 'model' : 'user';
+                    if (geminiContents.length > 0 && geminiContents[geminiContents.length - 1].role === gRole) {
+                        geminiContents[geminiContents.length - 1].parts[0].text += '\n\n' + textVal;
+                    } else {
+                        geminiContents.push({ role: gRole, parts: [{ text: textVal }] });
+                    }
+                });
+                const thinkingConfig = buildGeminiThinkingConfig(cleanTargetModel, state.config.geminiEffort || 'high');
+                payload = {
+                    contents: geminiContents,
+                    generationConfig: {
+                        temperature: state.config.temperature ?? 1.0,
+                        maxOutputTokens: state.config.maxTokens ?? 8000,
+                        ...(thinkingConfig ? { thinkingConfig } : {})
+                    }
+                };
+                if (sysContent.trim()) {
+                    payload.systemInstruction = { parts: [{ text: sysContent.trim() }] };
+                }
+                fetchUrl = `${baseUrl}/models/${encodeURIComponent(cleanTargetModel)}:streamGenerateContent?alt=sse`;
+                fetchHeaders = { 'Content-Type': 'application/json', 'x-goog-api-key': state.config.apiKey };
+            } else {
+                if (sysContent.trim()) {
+                    apiMessages.unshift({ role: 'system', content: sysContent.trim() });
+                }
+                payload = {
+                    model: cleanTargetModel,
+                    messages: apiMessages,
+                    stream: true,
+                    temperature: state.config.temperature ?? 1.0,
+                    max_tokens: state.config.maxTokens ?? 8000,
+                    thinking: { type: "enabled" },
+                    reasoning_effort: state.config.deepseekEffort || 'high'
+                };
+                if (provider === 'minimax') {
+                    delete payload.thinking;
+                    payload.reasoning_split = true;
+                    payload.reasoning_effort = state.config.minimaxEffort || 'xhigh';
+                } else if (provider === 'gemini') {
+                    delete payload.thinking;
+                    if (/gemini-(helium|4|3|2\.5)/i.test(cleanTargetModel)) {
+                        payload.reasoning_effort = resolveGeminiThinkingLevel(cleanTargetModel, state.config.geminiEffort || 'high');
+                    } else {
+                        delete payload.reasoning_effort;
+                    }
+                }
             }
 
             let aiMessageIndex = activeSession.messages.length - 1;
@@ -3028,14 +3252,15 @@
             let reasoningContent = "";
 
             try {
-                const response = await fetch(`${state.config.apiUrl.replace(/\/+$/, '')}/chat/completions`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.config.apiKey}` },
+                const response = await fetch(fetchUrl, {
+                    method: 'POST', headers: fetchHeaders,
                     body: JSON.stringify(payload), signal: abortController.signal
                 });
 
                 if (!response.ok) {
                     const err = await response.json().catch(() => ({}));
-                    throw new Error(err.error?.message || `HTTP ${response.status}`);
+                    const errMsg = Array.isArray(err) ? err[0]?.error?.message : err.error?.message;
+                    throw new Error(errMsg || `HTTP ${response.status}`);
                 }
 
                 const reader = response.body.getReader();
@@ -3044,38 +3269,69 @@
                 let finishReason = null;
                 const chatContainer = document.getElementById('chat-container');
 
+                const processSseLines = (linesArr) => {
+                    let updated = false;
+                    for (const line of linesArr) {
+                        const trimmed = line.trim();
+                        if (trimmed === '' || trimmed === 'data: [DONE]' || trimmed === 'data:[DONE]') continue;
+                        if (trimmed.startsWith('data:')) {
+                            const jsonPart = trimmed.slice(5).trim();
+                            if (!jsonPart || jsonPart === '[DONE]') continue;
+                            try {
+                                const data = JSON.parse(jsonPart);
+                                if (useGeminiNative) {
+                                    const cand = data.candidates?.[0];
+                                    if (cand?.finishReason) finishReason = cand.finishReason;
+                                    const parts = cand?.content?.parts || [];
+                                    for (const part of parts) {
+                                        if (part.thought && part.text) {
+                                            reasoningContent += part.text;
+                                            updated = true;
+                                        } else if (part.text) {
+                                            fullContent += part.text;
+                                            updated = true;
+                                        }
+                                    }
+                                    if (data.promptFeedback?.blockReason && !finishReason) {
+                                        finishReason = data.promptFeedback.blockReason;
+                                    }
+                                } else {
+                                    const delta = data.choices?.[0]?.delta || {};
+                                    if (data.choices?.[0]?.finish_reason) finishReason = data.choices[0].finish_reason;
+                                    if (delta.reasoning_content) { reasoningContent += delta.reasoning_content; updated = true; }
+                                    else if (delta.reasoning) { reasoningContent += delta.reasoning; updated = true; }
+                                    if (delta.content) { fullContent += delta.content; updated = true; }
+                                }
+                            } catch (e) {}
+                        }
+                    }
+                    return updated;
+                };
+
                 while (true) {
                     if (!abortController || abortController.signal.aborted) break;
 
                     await new Promise(resolve => setTimeout(resolve, 0));
 
                     const { done, value } = await reader.read();
-                    if (done) break;
+                    if (done) {
+                        if (buffer.trim()) {
+                            if (processSseLines(buffer.split('\n'))) {
+                                activeSession.messages[aiMessageIndex].reasoning = reasoningContent;
+                                activeSession.messages[aiMessageIndex].content = fullContent;
+                                const lastMsgDiv = chatContainer ? chatContainer.lastElementChild.querySelector('.message-content') : null;
+                                if(lastMsgDiv) lastMsgDiv.innerHTML = buildMessageHTML(fullContent, reasoningContent);
+                                scrollToBottom();
+                            }
+                        }
+                        break;
+                    }
 
                     buffer += decoder.decode(value, { stream: true });
                     const lines = buffer.split('\n');
                     buffer = lines.pop();
 
-                    let hasUpdate = false;
-
-                    for (const line of lines) {
-                        const trimmed = line.trim();
-                        if (trimmed === '' || trimmed === 'data: [DONE]') continue;
-                        if (trimmed.startsWith('data: ')) {
-                            try {
-                                const data = JSON.parse(trimmed.substring(6));
-                                const delta = data.choices[0]?.delta || {};
-                                if (data.choices[0]?.finish_reason) finishReason = data.choices[0].finish_reason;
-
-                                if (delta.reasoning_content) reasoningContent += delta.reasoning_content;
-                                if (delta.content) fullContent += delta.content;
-
-                                hasUpdate = true;
-                            } catch (e) {}
-                        }
-                    }
-
-                    if (hasUpdate) {
+                    if (processSseLines(lines)) {
                         activeSession.messages[aiMessageIndex].reasoning = reasoningContent;
                         activeSession.messages[aiMessageIndex].content = fullContent;
 
@@ -3085,10 +3341,17 @@
                     }
                 }
 
-                if (finishReason && finishReason !== 'stop' && finishReason !== 'tool_calls') {
+                const normalStops = ['stop', 'tool_calls', 'STOP', 'FINISH_REASON_UNSPECIFIED'];
+                if (finishReason && !normalStops.includes(finishReason)) {
                     const truncNote = {
                         length: '\n\n⚠️ 输出已达最大长度被截断（可在设置里调大「最大输出长度」）',
+                        MAX_TOKENS: '\n\n⚠️ 输出已达最大长度被截断（可在设置里调大「最大输出长度」）',
                         sensitive: '\n\n⚠️ 输出被安全审核终止',
+                        SAFETY: '\n\n⚠️ 输出被安全审核终止（SAFETY）',
+                        PROHIBITED_CONTENT: '\n\n⚠️ 输出被安全审核终止（PROHIBITED_CONTENT）',
+                        BLOCKLIST: '\n\n⚠️ 输出命中禁用词限制（BLOCKLIST）',
+                        RECITATION: '\n\n⚠️ 输出因版权/重复内容保护终止（RECITATION）',
+                        SPII: '\n\n⚠️ 输出因隐私信息保护终止（SPII）',
                         model_context_window_exceeded: '\n\n⚠️ 超出模型上下文窗口，输出不完整',
                         network_error: '\n\n⚠️ 网络错误，输出不完整'
                     }[finishReason] || `\n\n⚠️ 输出不完整（${finishReason}）`;
