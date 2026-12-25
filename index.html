@@ -444,7 +444,11 @@
 
             <!-- Unified Commercial Composer Card -->
             <div class="max-w-3xl mx-auto pointer-events-auto relative">
-                <div class="composer-shell bg-white/95 dark:bg-obsidian-800/95 border border-slate-200/90 dark:border-white/[0.09] rounded-[24px] shadow-composer dark:shadow-composer-dark backdrop-blur-2xl transition-all duration-200">
+                <input type="file" id="chat-file-input" class="hidden" multiple onchange="handleChatFileSelect(this)">
+                <div id="composer-shell" class="composer-shell bg-white/95 dark:bg-obsidian-800/95 border border-slate-200/90 dark:border-white/[0.09] rounded-[24px] shadow-composer dark:shadow-composer-dark backdrop-blur-2xl transition-all duration-200" ondragover="handleComposerDragOver(event)" ondragleave="handleComposerDragLeave(event)" ondrop="handleComposerDrop(event)">
+                    <!-- Pending Document Attachments Tray -->
+                    <div id="composer-attachments" class="hidden px-3.5 pt-3 pb-2 flex flex-wrap gap-1.5 border-b border-slate-100 dark:border-white/[0.06] max-h-28 overflow-y-auto no-scrollbar"></div>
+
                     <!-- Textarea Region -->
                     <div class="px-4 pt-3 pb-1.5">
                         <textarea id="message-input" rows="1" class="w-full resize-none bg-transparent text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 min-h-[28px] max-h-[160px] leading-relaxed border-0 block" placeholder="输入消息，与 Way 开始对话..." onkeydown="handleInputKeydown(event)" oninput="autoResize(this)" onfocus="document.getElementById('bottom-bar').style.paddingBottom = '8px'" onblur="document.getElementById('bottom-bar').style.paddingBottom = 'calc(1rem + env(safe-area-inset-bottom))'"></textarea>
@@ -452,12 +456,18 @@
 
                     <!-- Composer Bottom Action Rail -->
                     <div class="px-3 pb-2.5 pt-1 flex items-center justify-between gap-2">
-                        <!-- Left Controls: Thinking Effort Selector -->
+                        <!-- Left Controls: Thinking Effort + Document Attachment -->
                         <div class="flex items-center gap-1.5 relative">
                             <button onclick="toggleEffortPopover(event)" id="thinking-bulb-btn" class="h-8 pl-2.5 pr-2.5 flex items-center gap-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-500/15 hover:bg-indigo-100/90 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-400/25 text-indigo-600 dark:text-indigo-300 transition-all active:scale-95 text-xs font-semibold" title="调整深度思考强度">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                                 <span>思考</span>
                                 <span id="effort-badge" class="min-w-[20px] h-[18px] px-1.5 flex items-center justify-center rounded-full bg-indigo-600 dark:bg-indigo-500 text-white text-[10px] font-mono font-bold leading-none">H</span>
+                            </button>
+
+                            <button type="button" onclick="triggerChatFilePicker()" id="attach-file-btn" class="h-8 px-2.5 flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] hover:bg-slate-200/80 dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 transition-all active:scale-95 text-xs font-medium" title="上传 .md / .txt 文档附件">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                <span>文档</span>
+                                <span id="attach-count-badge" class="hidden min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-indigo-600 dark:bg-indigo-500 text-white text-[10px] font-mono font-bold leading-none">0</span>
                             </button>
 
                             <!-- Effort Popover -->
@@ -670,15 +680,23 @@
                 </div>
             </div>
 
+            <input type="file" id="matrix-file-input" class="hidden" multiple onchange="handleMatrixFileImport(this)">
+
             <!-- Tab: System -->
             <div id="tab-system" class="matrix-tab flex-1 flex flex-col overflow-hidden px-5 md:px-6 pb-5 min-h-0">
                 <div class="p-3.5 mb-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/60 border border-slate-200/70 dark:border-white/[0.06] space-y-2.5 shrink-0 flex flex-col">
                     <input type="text" id="new-sys-title" placeholder="文风 / 系统指令名称..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-indigo-500 text-sm font-medium text-slate-900 dark:text-slate-100">
                     <textarea id="new-sys-content" rows="2" placeholder="输入详细的系统设定或文风要求..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-indigo-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
-                    <button onclick="addCard('system')" class="self-end px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-indigo-500/20 transition-all active:scale-95 flex items-center gap-1.5">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-                        保存并添加
-                    </button>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" onclick="triggerMatrixFileImport('system')" class="px-3.5 py-2 bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-750 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/[0.09] rounded-xl text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5" title="从文件 / iCloud 导入 .md 或 .txt 生成卡片">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                            导入 .md
+                        </button>
+                        <button onclick="addCard('system')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-indigo-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                            保存并添加
+                        </button>
+                    </div>
                 </div>
                 <div id="system-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5 no-scrollbar min-h-0"></div>
             </div>
@@ -688,10 +706,16 @@
                 <div class="p-3.5 mb-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/60 border border-slate-200/70 dark:border-white/[0.06] space-y-2.5 shrink-0 flex flex-col">
                     <input type="text" id="new-char-title" placeholder="角色姓名 / 代号..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-purple-500 text-sm font-medium text-slate-900 dark:text-slate-100">
                     <textarea id="new-char-content" rows="2" placeholder="输入角色性格、外貌、背景与关系设定..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-purple-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
-                    <button onclick="addCard('character')" class="self-end px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-purple-500/20 transition-all active:scale-95 flex items-center gap-1.5">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-                        添加角色卡
-                    </button>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" onclick="triggerMatrixFileImport('character')" class="px-3.5 py-2 bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-750 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/[0.09] rounded-xl text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5" title="从文件 / iCloud 导入 .md 或 .txt 生成角色卡">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                            导入 .md
+                        </button>
+                        <button onclick="addCard('character')" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-purple-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                            添加角色卡
+                        </button>
+                    </div>
                 </div>
                 <div id="character-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5 no-scrollbar min-h-0"></div>
             </div>
@@ -701,10 +725,16 @@
                 <div class="p-3.5 mb-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/60 border border-slate-200/70 dark:border-white/[0.06] space-y-2.5 shrink-0 flex flex-col">
                     <input type="text" id="new-plot-title" placeholder="剧情节点名称..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-slate-100">
                     <textarea id="new-plot-content" rows="2" placeholder="输入开场场景、冲突与推进大纲..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-emerald-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
-                    <button onclick="addCard('plot')" class="self-end px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-emerald-500/20 transition-all active:scale-95 flex items-center gap-1.5">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-                        添加剧情卡
-                    </button>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" onclick="triggerMatrixFileImport('plot')" class="px-3.5 py-2 bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-750 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/[0.09] rounded-xl text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5" title="从文件 / iCloud 导入 .md 或 .txt 生成剧情卡">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                            导入 .md
+                        </button>
+                        <button onclick="addCard('plot')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-emerald-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                            添加剧情卡
+                        </button>
+                    </div>
                 </div>
                 <div id="plot-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5 no-scrollbar min-h-0"></div>
             </div>
@@ -821,6 +851,32 @@
         </div>
     </div>
 
+    <!-- ==================== ATTACHMENT PREVIEW MODAL ==================== -->
+    <div id="attachment-preview-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center md:p-5" style="z-index: 90;" onclick="if(event.target === this) closeAttachmentPreview()">
+        <div class="bg-white/95 dark:bg-obsidian-850/95 border-0 md:border border-slate-200/80 dark:border-white/[0.08] w-full h-full md:h-[82vh] md:max-w-2xl rounded-none md:rounded-3xl shadow-2xl flex flex-col backdrop-blur-2xl overflow-hidden pb-[env(safe-area-inset-bottom)]">
+            <div class="px-5 md:px-6 pb-3.5 pt-[calc(1.1rem+env(safe-area-inset-top))] md:pt-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="preview-attachment-name" class="text-base font-bold text-slate-900 dark:text-white truncate">文档预览</h3>
+                        <p id="preview-attachment-meta" class="text-xs text-slate-400 dark:text-slate-500 font-mono">0 字</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="copyPreviewAttachment()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-colors">复制全文</button>
+                    <button type="button" onclick="closeAttachmentPreview()" class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 md:p-6">
+                <pre id="preview-attachment-body" class="whitespace-pre-wrap break-words font-sans text-sm md:text-base leading-relaxed text-slate-800 dark:text-slate-200 select-text"></pre>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== FLOATING TOAST ==================== -->
     <div id="waychat-toast" class="fixed top-[calc(4.5rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
         <div class="px-4 py-2 rounded-full bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-950 text-xs font-semibold shadow-xl flex items-center gap-2 backdrop-blur-md">
@@ -879,6 +935,260 @@
         let draftCharacters = [];
         let draftPlots = [];
         let matrixMode = 'session';
+        let pendingAttachments = [];
+        let pendingMatrixImportType = null;
+        let currentPreviewAttachmentContent = '';
+
+        const BINARY_EXT_RE = /\.(png|jpe?g|gif|webp|bmp|ico|heic|heif|svgz|pdf|docx?|xlsx?|pptx?|zip|rar|7z|tar|gz|mp3|wav|m4a|flac|mp4|mov|avi|mkv|exe|dmg|apk|ipa|woff2?|ttf|otf)$/i;
+        const MAX_DOC_FILE_BYTES = 1024 * 1024; // 1MB text safety guard for localStorage
+
+        function formatCharCount(len) {
+            if (!len) return '0字';
+            if (len >= 10000) return (len / 10000).toFixed(1) + '万字';
+            if (len >= 1000) return (len / 1000).toFixed(1) + 'k字';
+            return len + '字';
+        }
+
+        function readTextDocumentFile(file) {
+            return new Promise((resolve, reject) => {
+                if (!file) return reject(new Error('文件无效'));
+                if (BINARY_EXT_RE.test(file.name || '')) {
+                    return reject(new Error(`「${file.name}」不是纯文本文档，请选择 .md 或 .txt 文件`));
+                }
+                if (file.size > MAX_DOC_FILE_BYTES) {
+                    return reject(new Error(`「${file.name}」体积超过 1MB，建议分段后再上传`));
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    let raw = typeof e.target.result === 'string' ? e.target.result : '';
+                    if (raw.includes('\u0000')) {
+                        return reject(new Error(`「${file.name}」包含二进制数据，仅支持 .md / .txt 纯文本文档`));
+                    }
+                    raw = raw.replace(/^\uFEFF/, '').trim();
+                    if (!raw) {
+                        return reject(new Error(`「${file.name}」内容为空`));
+                    }
+                    resolve({
+                        id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
+                        name: file.name || '未命名文档.md',
+                        content: raw,
+                        charCount: raw.length
+                    });
+                };
+                reader.onerror = () => reject(new Error(`读取「${file.name}」失败，请确认文件已从 iCloud 下载完成`));
+                reader.readAsText(file, 'utf-8');
+            });
+        }
+
+        function triggerChatFilePicker() {
+            const input = document.getElementById('chat-file-input');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        async function handleChatFileSelect(inputEl) {
+            const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+            if (files.length === 0) return;
+            await processChatFiles(files);
+            inputEl.value = '';
+        }
+
+        async function processChatFiles(files) {
+            let added = 0;
+            const errors = [];
+            for (const file of files) {
+                if (pendingAttachments.length >= 5) {
+                    errors.push('单条消息最多附加 5 个文档');
+                    break;
+                }
+                try {
+                    const doc = await readTextDocumentFile(file);
+                    pendingAttachments.push(doc);
+                    added++;
+                } catch (err) {
+                    errors.push(err.message);
+                }
+            }
+            renderPendingAttachments();
+            if (added > 0) {
+                showToast(added === 1 ? `已添加文档：${pendingAttachments[pendingAttachments.length - 1].name}` : `已添加 ${added} 个文档附件`);
+            }
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+            }
+        }
+
+        function removePendingAttachment(id, event) {
+            if (event) event.stopPropagation();
+            pendingAttachments = pendingAttachments.filter(a => a.id !== id);
+            renderPendingAttachments();
+        }
+
+        function renderPendingAttachments() {
+            const tray = document.getElementById('composer-attachments');
+            const badge = document.getElementById('attach-count-badge');
+            const btn = document.getElementById('attach-file-btn');
+            if (!tray) return;
+
+            if (pendingAttachments.length === 0) {
+                tray.classList.add('hidden');
+                tray.innerHTML = '';
+                if (badge) badge.classList.add('hidden');
+                if (btn) {
+                    btn.className = 'h-8 px-2.5 flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] hover:bg-slate-200/80 dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 transition-all active:scale-95 text-xs font-medium';
+                }
+                return;
+            }
+
+            tray.classList.remove('hidden');
+            if (badge) {
+                badge.innerText = pendingAttachments.length;
+                badge.classList.remove('hidden');
+            }
+            if (btn) {
+                btn.className = 'h-8 px-2.5 flex items-center gap-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-500/15 hover:bg-indigo-100/90 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-400/25 text-indigo-600 dark:text-indigo-300 transition-all active:scale-95 text-xs font-semibold';
+            }
+
+            tray.innerHTML = pendingAttachments.map(att => `
+                <div onclick="previewPendingAttachment('${att.id}')" class="inline-flex items-center gap-1.5 max-w-full pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-100/90 dark:bg-obsidian-750/90 border border-slate-200/80 dark:border-white/[0.08] hover:border-indigo-400/60 dark:hover:border-indigo-400/50 cursor-pointer transition-all group">
+                    <svg class="text-indigo-500 dark:text-indigo-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                    <span class="text-xs font-medium text-slate-800 dark:text-slate-100 truncate max-w-[140px] sm:max-w-[200px]">${escapeHTML(att.name)}</span>
+                    <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">${formatCharCount(att.charCount || att.content.length)}</span>
+                    <button type="button" onclick="removePendingAttachment('${att.id}', event)" class="w-5 h-5 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0" title="移除附件">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleComposerDragOver(e) {
+            e.preventDefault();
+            const shell = document.getElementById('composer-shell');
+            if (shell) shell.classList.add('ring-2', 'ring-indigo-500/60');
+        }
+
+        function handleComposerDragLeave(e) {
+            const shell = document.getElementById('composer-shell');
+            if (shell && !shell.contains(e.relatedTarget)) {
+                shell.classList.remove('ring-2', 'ring-indigo-500/60');
+            }
+        }
+
+        function handleComposerDrop(e) {
+            e.preventDefault();
+            const shell = document.getElementById('composer-shell');
+            if (shell) shell.classList.remove('ring-2', 'ring-indigo-500/60');
+            const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+            if (files.length > 0) processChatFiles(files);
+        }
+
+        function previewPendingAttachment(id) {
+            const att = pendingAttachments.find(a => a.id === id);
+            if (!att) return;
+            openAttachmentPreview(att.name, att.content);
+        }
+
+        function previewMessageAttachment(msgIndex, attIndex) {
+            const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
+            const att = activeSession?.messages?.[msgIndex]?.attachments?.[attIndex];
+            if (!att) return;
+            openAttachmentPreview(att.name, att.content);
+        }
+
+        function openAttachmentPreview(name, content) {
+            const modal = document.getElementById('attachment-preview-modal');
+            const nameEl = document.getElementById('preview-attachment-name');
+            const metaEl = document.getElementById('preview-attachment-meta');
+            const bodyEl = document.getElementById('preview-attachment-body');
+            if (!modal || !nameEl || !bodyEl) return;
+            currentPreviewAttachmentContent = content || '';
+            nameEl.innerText = name || '文档预览';
+            if (metaEl) metaEl.innerText = `${(content || '').length.toLocaleString()} 字符`;
+            bodyEl.textContent = content || '';
+            modal.classList.remove('hidden');
+        }
+
+        function closeAttachmentPreview() {
+            document.getElementById('attachment-preview-modal')?.classList.add('hidden');
+            currentPreviewAttachmentContent = '';
+        }
+
+        function copyPreviewAttachment() {
+            if (!currentPreviewAttachmentContent) return;
+            const text = currentPreviewAttachmentContent;
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showToast('文档全文已复制'); } catch (e) {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast('文档全文已复制')).catch(fallback);
+            } else {
+                fallback();
+            }
+        }
+
+        function triggerMatrixFileImport(type) {
+            pendingMatrixImportType = type;
+            const input = document.getElementById('matrix-file-input');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        async function handleMatrixFileImport(inputEl) {
+            const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+            const type = pendingMatrixImportType || 'system';
+            if (files.length === 0) return;
+
+            const prefix = type === 'system' ? 'sys' : type === 'character' ? 'char' : 'plot';
+            const typeLabel = type === 'system' ? '文风设定' : type === 'character' ? '角色卡' : '剧情卡';
+            let importedCount = 0;
+            let lastTitle = '';
+            const errors = [];
+
+            for (const file of files) {
+                try {
+                    const doc = await readTextDocumentFile(file);
+                    const cleanTitle = (doc.name || '未命名').replace(/\.(md|markdown|txt|mdx)$/i, '').trim() || '未命名';
+                    const newObj = {
+                        id: Date.now().toString() + Math.random().toString(36).slice(2, 6) + prefix[0],
+                        title: cleanTitle,
+                        content: doc.content
+                    };
+                    if (type === 'system') state.systemCards.push(newObj);
+                    else if (type === 'character') state.characterCards.push(newObj);
+                    else state.plotCards.push(newObj);
+                    importedCount++;
+                    lastTitle = cleanTitle;
+                } catch (err) {
+                    errors.push(err.message);
+                }
+            }
+
+            inputEl.value = '';
+            if (importedCount > 0) {
+                saveState();
+                renderWorldMatrix();
+                showToast(importedCount === 1 ? `已导入${typeLabel}「${lastTitle}」` : `已导入 ${importedCount} 张${typeLabel}`);
+            }
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+            }
+        }
+
+        function buildMessageApiContent(msg) {
+            const text = (msg && msg.content) ? msg.content : '';
+            const atts = (msg && Array.isArray(msg.attachments)) ? msg.attachments : [];
+            if (atts.length === 0) return text;
+            const docsBlock = atts.map(att => `<Attached_Document name="${att.name}">\n${att.content}\n</Attached_Document>`).join('\n\n');
+            return text.trim() ? `${docsBlock}\n\n${text}` : docsBlock;
+        }
 
         function showToast(msg) {
             const toast = document.getElementById('waychat-toast');
@@ -2293,7 +2603,12 @@
             let markdown = `# ${session.title}\n\n`;
             session.messages.forEach(msg => {
                 const role = msg.role === 'user' ? '**You**' : '**Way**';
-                markdown += `${role}:\n${msg.content}\n\n`;
+                let body = '';
+                if (Array.isArray(msg.attachments) && msg.attachments.length > 0) {
+                    body += msg.attachments.map(a => `> 📎 附件：${a.name}（${formatCharCount(a.charCount || (a.content || '').length)}）`).join('\n') + '\n\n';
+                }
+                body += msg.content || '';
+                markdown += `${role}:\n${body.trim()}\n\n`;
             });
 
             const filename = `${session.title.replace(/[\\/:*?"<>|]/g, '') || 'chat'}.md`;
@@ -2379,10 +2694,12 @@
             if (editingMessageIndex === null) return;
             const contentEl = document.getElementById('edit-message-content');
             const newContent = contentEl.value.trim();
+            const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
+            const msg = activeSession?.messages?.[editingMessageIndex];
+            if (!msg) { closeEditMessageModal(); return; }
+            const hasAttachments = Array.isArray(msg.attachments) && msg.attachments.length > 0;
 
-            if (newContent !== '') {
-                const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
-                const msg = activeSession.messages[editingMessageIndex];
+            if (newContent !== '' || hasAttachments) {
                 msg.content = newContent;
 
                 const targetIndex = editingMessageIndex;
@@ -2390,9 +2707,9 @@
 
                 activeSession.messages.splice(targetIndex + 1);
                 if (msg.role === 'user') {
-                    const contentToResend = activeSession.messages.pop().content;
+                    const popped = activeSession.messages.pop();
                     renderChat();
-                    triggerSend(contentToResend);
+                    triggerSend(popped.content || '', popped.attachments || []);
                     return;
                 }
 
@@ -2406,7 +2723,10 @@
         function copyMessage(index) {
             const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
             if (!activeSession || !activeSession.messages[index]) return;
-            const text = activeSession.messages[index].content;
+            const msg = activeSession.messages[index];
+            const text = (msg.content && msg.content.trim())
+                ? msg.content
+                : (Array.isArray(msg.attachments) ? msg.attachments.map(a => a.content).join('\n\n') : '');
 
             navigator.clipboard.writeText(text).then(() => {
                 showToast('已复制到剪贴板');
@@ -2888,10 +3208,29 @@
                 }
 
                 if (isUser) {
+                    const atts = Array.isArray(msg.attachments) ? msg.attachments : [];
+                    const attCardsHtml = atts.length > 0 ? `
+                        <div class="flex flex-wrap justify-end gap-2 ${msg.content ? 'mb-2' : ''} max-w-full">
+                            ${atts.map((att, attIdx) => `
+                                <button type="button" onclick="previewMessageAttachment(${index}, ${attIdx})" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-obsidian-800/95 border border-slate-200/80 dark:border-white/[0.09] hover:border-indigo-400/70 dark:hover:border-indigo-400/50 shadow-sm transition-all text-left max-w-full active:scale-[0.99]">
+                                    <span class="w-8 h-8 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                                    </span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block text-xs font-semibold text-slate-800 dark:text-slate-100 truncate max-w-[180px] sm:max-w-[260px]">${escapeHTML(att.name)}</span>
+                                        <span class="block text-[11px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">${formatCharCount(att.charCount || (att.content || '').length)} · 点击预览</span>
+                                    </span>
+                                </button>
+                            `).join('')}
+                        </div>` : '';
+                    const bubbleHtml = (msg.content && msg.content.trim())
+                        ? `<div class="px-5 py-3 rounded-[22px] rounded-br-md bg-slate-100/95 dark:bg-obsidian-750 text-slate-900 dark:text-slate-100 border border-slate-200/70 dark:border-white/[0.07] message-content shadow-sm leading-relaxed" style="${fontSizeStyle}">${parsedContent}</div>`
+                        : '';
                     return `
                     <div class="flex flex-col items-end group w-full max-w-3xl mx-auto">
                         <div class="max-w-[90%] md:max-w-[78%] relative flex flex-col items-end">
-                            <div class="px-5 py-3 rounded-[22px] rounded-br-md bg-slate-100/95 dark:bg-obsidian-750 text-slate-900 dark:text-slate-100 border border-slate-200/70 dark:border-white/[0.07] message-content shadow-sm leading-relaxed" style="${fontSizeStyle}">${parsedContent}</div>
+                            ${attCardsHtml}
+                            ${bubbleHtml}
 
                             <div class="flex items-center gap-1 mt-1.5 mr-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity ${isGenerating ? 'hidden' : ''}">
                                 <button onclick="copyMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="复制文本"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -2996,11 +3335,14 @@
             const input = document.getElementById('message-input');
             if(!input) return;
             const content = input.value.trim();
-            if (!content) return;
-            triggerSend(content);
+            if (!content && pendingAttachments.length === 0) return;
+            const attachmentsToSend = pendingAttachments.map(a => ({ ...a }));
+            pendingAttachments = [];
+            renderPendingAttachments();
             input.value = '';
             autoResize(input);
             if(window.innerWidth < 768) input.blur();
+            triggerSend(content, attachmentsToSend);
         }
 
         async function generateTitleFromResponse(sessionId, aiResponse) {
@@ -3079,7 +3421,10 @@
                 } else {
                     const firstUserMsg = session.messages.find(m => m.role === 'user');
                     if (firstUserMsg) {
-                        session.title = firstUserMsg.content.substring(0, 15) + (firstUserMsg.content.length > 15 ? '...' : '');
+                        const rawTitleSrc = (firstUserMsg.content || '').trim()
+                            || (firstUserMsg.attachments?.[0]?.name || '').replace(/\.(md|markdown|txt)$/i, '')
+                            || '未命名对话';
+                        session.title = rawTitleSrc.substring(0, 15) + (rawTitleSrc.length > 15 ? '...' : '');
                     }
                 }
             }
@@ -3088,15 +3433,23 @@
             renderSessions();
         }
 
-        async function triggerSend(content) {
+        async function triggerSend(content, attachments = []) {
             if (!state.config.apiKey) {
+                if (attachments && attachments.length > 0 && pendingAttachments.length === 0) {
+                    pendingAttachments = attachments.map(a => ({ ...a }));
+                    renderPendingAttachments();
+                }
                 alert('阻断：请先在设置中配置 API Key。');
                 openModal('settings-modal');
                 return;
             }
             const activeSession = state.sessions.find(s => s.id === state.activeSessionId);
             activeSession.updatedAt = Date.now();
-            activeSession.messages.push({ role: 'user', content });
+            const userMsgObj = { role: 'user', content: content || '' };
+            if (Array.isArray(attachments) && attachments.length > 0) {
+                userMsgObj.attachments = attachments;
+            }
+            activeSession.messages.push(userMsgObj);
 
             let needsTitleGeneration = false;
             if (activeSession.messages.length === 1) {
@@ -3136,7 +3489,7 @@
             document.getElementById('send-btn').classList.add('hidden');
             document.getElementById('stop-btn').classList.remove('hidden');
 
-            let apiMessages = activeSession.messages.slice(0, -1).map(m => ({ role: m.role, content: m.content }));
+            let apiMessages = activeSession.messages.slice(0, -1).map(m => ({ role: m.role, content: buildMessageApiContent(m) }));
 
             const maxTurns = state.config.historyTurns || 20;
             const keepMessageCount = maxTurns * 2;
@@ -3450,6 +3803,7 @@
                 closeMatrixPopover();
                 closeEffortPopover();
                 closeSessionContextMenu();
+                closeAttachmentPreview();
             }
         });
 
