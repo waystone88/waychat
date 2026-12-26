@@ -39,6 +39,16 @@
                             100: '#F4F5F8',
                             150: '#ECEEF3',
                             200: '#E2E5EE'
+                        },
+                        gemini: {
+                            50: '#EDF4FF',
+                            100: '#DCEAFF',
+                            200: '#BAD5FF',
+                            300: '#8AB4F8',
+                            400: '#669DF6',
+                            500: '#4982F5',
+                            600: '#1A73E8',
+                            700: '#1557B0'
                         }
                     },
                     boxShadow: {
@@ -52,18 +62,19 @@
                 }
             }
         }
+        window.WAYCHAT_LOGO_FALLBACK = "data:image/png;base64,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";
     </script>
 
     <style>
         :root {
             --bg-canvas: #FCFCFD;
             --bg-sidebar: #F4F5F8;
-            --accent: #4F46E5;
+            --accent: #1A73E8;
         }
         .dark {
             --bg-canvas: #0B0D12;
             --bg-sidebar: #10131A;
-            --accent: #6366F1;
+            --accent: #4982F5;
         }
 
         html, body {
@@ -89,11 +100,11 @@
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(60% 42% at 50% -8%, rgba(99, 102, 241, 0.07) 0%, rgba(56, 189, 248, 0.03) 42%, transparent 72%);
+                radial-gradient(60% 42% at 50% -8%, rgba(66, 133, 244, 0.08) 0%, rgba(73, 130, 245, 0.03) 42%, transparent 72%);
         }
         .dark .ambient-bg {
             background:
-                radial-gradient(58% 40% at 50% -10%, rgba(99, 102, 241, 0.14) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 75%);
+                radial-gradient(58% 40% at 50% -10%, rgba(66, 133, 244, 0.14) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 75%);
         }
 
         /* Message Typography & Markdown Polish */
@@ -122,16 +133,16 @@
             margin-bottom: 0.5em;
         }
         .message-content.prose blockquote {
-            border-left: 3px solid #6366F1;
-            background: rgba(99, 102, 241, 0.04);
+            border-left: 3px solid #4982F5;
+            background: rgba(66, 133, 244, 0.05);
             padding: 0.65rem 1rem;
             border-radius: 0 0.75rem 0.75rem 0;
             font-style: normal;
             margin: 1rem 0;
         }
         .dark .message-content.prose blockquote {
-            background: rgba(99, 102, 241, 0.08);
-            border-left-color: #818CF8;
+            background: rgba(138, 180, 248, 0.09);
+            border-left-color: #8AB4F8;
         }
         .message-content pre {
             padding: 1rem 1.15rem;
@@ -153,13 +164,13 @@
             font-size: 0.86em;
             padding: 0.15em 0.42em;
             border-radius: 0.4rem;
-            background-color: rgba(99, 102, 241, 0.08);
-            color: #4338CA;
+            background-color: rgba(26, 115, 232, 0.08);
+            color: #1557B0;
             font-weight: 500;
         }
         .dark .message-content :not(pre) > code {
-            background-color: rgba(129, 140, 248, 0.14);
-            color: #C7D2FE;
+            background-color: rgba(138, 180, 248, 0.14);
+            color: #8AB4F8;
         }
         .message-content :not(pre) > code::before,
         .message-content :not(pre) > code::after {
@@ -194,7 +205,7 @@
         }
 
         /* Typing & Thinking Pulse */
-        .typing-indicator::after { content: '▋'; animation: blink 1s step-start infinite; color: #6366F1; }
+        .typing-indicator::after { content: '▋'; animation: blink 1s step-start infinite; color: #4982F5; }
         @keyframes blink { 50% { opacity: 0; } }
         @keyframes pulseDot {
             0%, 80%, 100% { transform: scale(0.7); opacity: 0.35; }
@@ -204,7 +215,7 @@
             width: 6px;
             height: 6px;
             border-radius: 9999px;
-            background: #6366F1;
+            background: #4982F5;
             display: inline-block;
             animation: pulseDot 1.3s infinite ease-in-out both;
         }
@@ -218,7 +229,7 @@
             height: 6px;
             border-radius: 9999px;
             background: #E2E8F0;
-            accent-color: #4F46E5;
+            accent-color: #1A73E8;
         }
         .dark input[type=range] {
             background: #242A38;
@@ -229,16 +240,16 @@
             width: 18px;
             height: 18px;
             border-radius: 9999px;
-            background: #4F46E5;
+            background: #1A73E8;
             border: 2.5px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 2px 6px rgba(26, 115, 232, 0.38);
             cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .dark input[type=range]::-webkit-slider-thumb {
-            background: #6366F1;
+            background: #4982F5;
             border-color: #161A23;
-            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.5);
+            box-shadow: 0 2px 8px rgba(73, 130, 245, 0.48);
         }
         input[type=range]::-webkit-slider-thumb:hover {
             transform: scale(1.12);
@@ -246,14 +257,14 @@
 
         /* Card Checkbox States */
         .card-checkbox:checked + div {
-            border-color: rgba(79, 70, 229, 0.65);
-            background-color: rgba(79, 70, 229, 0.06);
-            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.08);
+            border-color: rgba(26, 115, 232, 0.65);
+            background-color: rgba(26, 115, 232, 0.06);
+            box-shadow: 0 4px 16px rgba(26, 115, 232, 0.08);
         }
         .dark .card-checkbox:checked + div {
-            border-color: rgba(129, 140, 248, 0.65);
-            background-color: rgba(99, 102, 241, 0.12);
-            box-shadow: 0 4px 18px rgba(99, 102, 241, 0.16);
+            border-color: rgba(138, 180, 248, 0.65);
+            background-color: rgba(73, 130, 245, 0.12);
+            box-shadow: 0 4px 18px rgba(73, 130, 245, 0.16);
         }
 
         /* Clean Focus Suppression */
@@ -263,12 +274,12 @@
 
         /* Composer Focus Halo */
         .composer-shell:focus-within {
-            border-color: rgba(99, 102, 241, 0.55);
-            box-shadow: 0 12px 36px -6px rgba(79, 70, 229, 0.14), 0 0 0 3px rgba(99, 102, 241, 0.10);
+            border-color: rgba(73, 130, 245, 0.60);
+            box-shadow: 0 12px 36px -6px rgba(26, 115, 232, 0.14), 0 0 0 3px rgba(73, 130, 245, 0.12);
         }
         .dark .composer-shell:focus-within {
-            border-color: rgba(129, 140, 248, 0.55);
-            box-shadow: 0 16px 48px -8px rgba(0, 0, 0, 0.72), 0 0 0 3px rgba(99, 102, 241, 0.18);
+            border-color: rgba(138, 180, 248, 0.55);
+            box-shadow: 0 16px 48px -8px rgba(0, 0, 0, 0.72), 0 0 0 3px rgba(73, 130, 245, 0.20);
         }
 
         /* Subtle Entrance Animation */
@@ -296,7 +307,7 @@
         }
     </style>
 </head>
-<body ontouchstart="" class="bg-alabaster-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 min-h-screen w-full flex transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-200">
+<body ontouchstart="" class="bg-alabaster-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 min-h-screen w-full flex transition-colors duration-200 selection:bg-gemini-500/20 selection:text-gemini-700 dark:selection:text-gemini-200">
 
     <!-- Ambient Glow -->
     <div class="ambient-bg" aria-hidden="true"></div>
@@ -309,15 +320,12 @@
         <!-- Brand Header -->
         <div class="px-4 pb-3.5 pt-[calc(1rem+env(safe-area-inset-top))] flex justify-between items-center border-b border-slate-200/70 dark:border-white/[0.06] shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 flex items-center justify-center shadow-md shadow-indigo-500/25 shrink-0">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4.5 7.5L8.75 16.5L12 10L15.25 16.5L19.5 7.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="12" cy="5.2" r="1.4" fill="white" fill-opacity="0.9"/>
-                    </svg>
+                <div class="w-8 h-8 rounded-[10px] bg-white overflow-hidden shadow-sm ring-1 ring-slate-200/90 dark:ring-white/15 shrink-0">
+                    <img src="./apple-touch-icon.png" onerror="this.onerror=null;if(window.WAYCHAT_LOGO_FALLBACK)this.src=window.WAYCHAT_LOGO_FALLBACK" alt="WayChat" class="w-full h-full object-cover">
                 </div>
                 <div class="flex items-baseline gap-1.5 truncate">
                     <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">WayChat</h1>
-                    <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-white/[0.07] text-slate-500 dark:text-slate-400">v6.9</span>
+                    <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-white/[0.07] text-slate-500 dark:text-slate-400">v7.0</span>
                 </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -346,7 +354,7 @@
 
             <button onclick="matrixMode='draft'; openModal('world-matrix-modal'); if(window.innerWidth < 768) toggleSidebar();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/80 dark:hover:bg-white/[0.06] transition-all text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center justify-between group">
                 <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <span class="w-7 h-7 rounded-lg bg-gemini-500/10 dark:bg-gemini-500/15 text-gemini-600 dark:text-gemini-400 flex items-center justify-center shrink-0">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
                     </span>
                     <span class="truncate">设定与角色库</span>
@@ -385,7 +393,7 @@
             <!-- Center: Model Selector Pill -->
             <div class="absolute left-1/2 -translate-x-1/2 top-[calc(0.6rem+env(safe-area-inset-top))] pointer-events-auto max-w-[calc(100vw-9.5rem)]">
                 <button onclick="toggleModelPopover(event)" id="model-selector-btn" class="h-10 px-3.5 flex items-center gap-2 rounded-full bg-white/85 dark:bg-obsidian-800/85 hover:bg-white dark:hover:bg-obsidian-750 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] shadow-glass dark:shadow-glass-dark transition-all active:scale-[0.98] text-slate-900 dark:text-slate-100 max-w-full">
-                    <span id="model-provider-dot" class="w-2 h-2 rounded-full bg-indigo-500 ring-4 ring-indigo-500/15 shrink-0"></span>
+                    <span id="model-provider-dot" class="w-2 h-2 rounded-full bg-gemini-500 ring-4 ring-gemini-500/15 shrink-0"></span>
                     <span id="model-selector-label" class="text-sm font-semibold tracking-tight truncate">Deepseek v4 flash</span>
                     <svg class="text-slate-400 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -404,14 +412,14 @@
         <div id="matrix-popover" class="hidden fixed top-[calc(3.85rem+env(safe-area-inset-top))] right-3.5 md:right-6 w-72 max-w-[calc(100vw-1.75rem)] bg-white/95 dark:bg-obsidian-800/95 backdrop-blur-2xl shadow-popover dark:shadow-popover-dark border border-slate-200/80 dark:border-white/[0.08] rounded-2xl z-50 flex flex-col overflow-hidden transition-all origin-top-right">
             <div class="px-4 py-3 border-b border-slate-100 dark:border-white/[0.06] flex justify-between items-center shrink-0">
                 <div class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-gemini-500"></span>
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">当前环境注入</span>
                 </div>
                 <span class="text-[11px] text-slate-400 dark:text-slate-500">实时生效</span>
             </div>
             <div id="matrix-popover-content" class="max-h-64 overflow-y-auto p-2 space-y-1.5 no-scrollbar"></div>
             <div class="p-2.5 border-t border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-obsidian-850/60 shrink-0">
-                <button onclick="closeMatrixPopover(); openModal('world-matrix-modal')" class="w-full py-2.5 rounded-xl bg-white dark:bg-obsidian-750 border border-slate-200/90 dark:border-white/[0.08] hover:border-indigo-400/60 dark:hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all flex items-center justify-center gap-2 text-slate-700 dark:text-slate-200 font-semibold text-xs shadow-sm">
+                <button onclick="closeMatrixPopover(); openModal('world-matrix-modal')" class="w-full py-2.5 rounded-xl bg-white dark:bg-obsidian-750 border border-slate-200/90 dark:border-white/[0.08] hover:border-gemini-400/60 dark:hover:border-gemini-500/50 hover:text-gemini-600 dark:hover:text-gemini-300 transition-all flex items-center justify-center gap-2 text-slate-700 dark:text-slate-200 font-semibold text-xs shadow-sm">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                     管理完整设定库
                 </button>
@@ -422,7 +430,7 @@
         <div id="model-popover" class="hidden fixed top-[calc(3.85rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-64 max-w-[calc(100vw-2rem)] bg-white/95 dark:bg-obsidian-800/95 backdrop-blur-2xl shadow-popover dark:shadow-popover-dark border border-slate-200/80 dark:border-white/[0.08] rounded-2xl z-50 flex flex-col overflow-hidden transition-all">
             <div class="px-4 py-2.5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between shrink-0">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">切换模型</span>
-                <button onclick="closeModelPopover(); openModal('settings-modal')" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline">配置 API</button>
+                <button onclick="closeModelPopover(); openModal('settings-modal')" class="text-[11px] font-medium text-gemini-600 dark:text-gemini-400 hover:underline">配置 API</button>
             </div>
             <div id="model-popover-content" class="max-h-64 overflow-y-auto p-1.5 space-y-1 no-scrollbar"></div>
         </div>
@@ -437,7 +445,7 @@
 
             <!-- Scroll-to-bottom Floating Action Button -->
             <div class="max-w-3xl mx-auto relative flex justify-center mb-2.5">
-                <button id="scroll-to-bottom-btn" onclick="forceScrollToBottom()" class="w-9 h-9 bg-white/95 dark:bg-obsidian-800/95 rounded-full shadow-glass dark:shadow-glass-dark border border-slate-200/90 dark:border-white/[0.1] flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all duration-300 opacity-0 scale-90 translate-y-2 pointer-events-none z-50 backdrop-blur-xl" title="回到底部">
+                <button id="scroll-to-bottom-btn" onclick="forceScrollToBottom()" class="w-9 h-9 bg-white/95 dark:bg-obsidian-800/95 rounded-full shadow-glass dark:shadow-glass-dark border border-slate-200/90 dark:border-white/[0.1] flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-gemini-600 dark:hover:text-gemini-400 hover:border-gemini-300 dark:hover:border-gemini-500/50 transition-all duration-300 opacity-0 scale-90 translate-y-2 pointer-events-none z-50 backdrop-blur-xl" title="回到底部">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
                 </button>
             </div>
@@ -451,23 +459,23 @@
 
                     <!-- Textarea Region -->
                     <div class="px-4 pt-3 pb-1.5">
-                        <textarea id="message-input" rows="1" class="w-full resize-none bg-transparent text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 min-h-[28px] max-h-[160px] leading-relaxed border-0 block" placeholder="输入消息，与 Way 开始对话..." onkeydown="handleInputKeydown(event)" oninput="autoResize(this)" onfocus="document.getElementById('bottom-bar').style.paddingBottom = '8px'" onblur="document.getElementById('bottom-bar').style.paddingBottom = 'calc(1rem + env(safe-area-inset-bottom))'"></textarea>
+                        <textarea id="message-input" rows="1" class="w-full resize-none bg-transparent text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 min-h-[28px] max-h-[160px] leading-relaxed border-0 block" placeholder="输入你的想法，开启一段文字之旅" onkeydown="handleInputKeydown(event)" oninput="autoResize(this)" onfocus="document.getElementById('bottom-bar').style.paddingBottom = '8px'" onblur="document.getElementById('bottom-bar').style.paddingBottom = 'calc(1rem + env(safe-area-inset-bottom))'"></textarea>
                     </div>
 
                     <!-- Composer Bottom Action Rail -->
                     <div class="px-3 pb-2.5 pt-1 flex items-center justify-between gap-2">
                         <!-- Left Controls: Thinking Effort + Document Attachment -->
                         <div class="flex items-center gap-1.5 relative">
-                            <button onclick="toggleEffortPopover(event)" id="thinking-bulb-btn" class="h-8 pl-2.5 pr-2.5 flex items-center gap-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-500/15 hover:bg-indigo-100/90 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-400/25 text-indigo-600 dark:text-indigo-300 transition-all active:scale-95 text-xs font-semibold" title="调整深度思考强度">
+                            <button onclick="toggleEffortPopover(event)" id="thinking-bulb-btn" class="h-8 pl-2.5 pr-2.5 flex items-center gap-1.5 rounded-full bg-gemini-50/90 dark:bg-gemini-500/15 hover:bg-gemini-100/90 dark:hover:bg-gemini-500/25 border border-gemini-200/80 dark:border-gemini-400/25 text-gemini-600 dark:text-gemini-300 transition-all active:scale-95 text-xs font-semibold" title="调整深度思考强度">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                                 <span>思考</span>
-                                <span id="effort-badge" class="min-w-[20px] h-[18px] px-1.5 flex items-center justify-center rounded-full bg-indigo-600 dark:bg-indigo-500 text-white text-[10px] font-mono font-bold leading-none">H</span>
+                                <span id="effort-badge" class="min-w-[20px] h-[18px] px-1.5 flex items-center justify-center rounded-full bg-gemini-600 dark:bg-gemini-500 text-white text-[10px] font-mono font-bold leading-none">H</span>
                             </button>
 
                             <button type="button" onclick="triggerChatFilePicker()" id="attach-file-btn" class="h-8 px-2.5 flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] hover:bg-slate-200/80 dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 transition-all active:scale-95 text-xs font-medium" title="上传 .md / .txt 文档附件">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                                 <span>文档</span>
-                                <span id="attach-count-badge" class="hidden min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-indigo-600 dark:bg-indigo-500 text-white text-[10px] font-mono font-bold leading-none">0</span>
+                                <span id="attach-count-badge" class="hidden min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-gemini-600 dark:bg-gemini-500 text-white text-[10px] font-mono font-bold leading-none">0</span>
                             </button>
 
                             <!-- Effort Popover -->
@@ -480,7 +488,7 @@
                         <!-- Right Controls: Hint + Send/Stop -->
                         <div class="flex items-center gap-2.5">
                             <span class="hidden md:inline text-[11px] text-slate-400 dark:text-slate-500 select-none">Enter 发送 · Shift+Enter 换行</span>
-                            <button onclick="sendMessage()" id="send-btn" class="bg-gradient-to-tr from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-full transition-all w-9 h-9 flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/25 active:scale-95" title="发送消息">
+                            <button onclick="sendMessage()" id="send-btn" class="bg-gradient-to-tr from-gemini-600 to-gemini-500 hover:from-gemini-700 hover:to-gemini-600 text-white rounded-full transition-all w-9 h-9 flex items-center justify-center shrink-0 shadow-md shadow-gemini-500/25 active:scale-95" title="发送消息">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
                             </button>
                             <button onmousedown="stopGeneration(); event.preventDefault();" ontouchstart="stopGeneration(); event.preventDefault();" id="stop-btn" class="hidden bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 rounded-full transition-all w-9 h-9 flex items-center justify-center shrink-0 shadow-md active:scale-95" title="停止生成">
@@ -499,7 +507,7 @@
             <!-- Modal Header -->
             <div class="px-5 md:px-6 pb-4 pt-[calc(1.1rem+env(safe-area-inset-top))] md:pt-5 border-b border-slate-100 dark:border-white/[0.06] flex justify-between items-center shrink-0">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-xl bg-gemini-500/10 text-gemini-600 dark:text-gemini-400 flex items-center justify-center">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
                     </div>
                     <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">系统设置</h2>
@@ -526,13 +534,13 @@
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">API Base URL</label>
-                        <input type="text" id="api-url" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors" value="https://api.deepseek.com/v1">
+                        <input type="text" id="api-url" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors" value="https://api.deepseek.com/v1">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">API Key</label>
                         <div class="relative">
-                            <input type="password" id="api-key" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors" placeholder="sk-...">
+                            <input type="password" id="api-key" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors" placeholder="sk-...">
                             <button type="button" onclick="toggleApiKeyVisibility(this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" title="显示/隐藏密钥">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
                             </button>
@@ -543,9 +551,9 @@
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">选择模型 (Model)</label>
                         <div class="flex gap-2 relative">
                             <div id="model-input-container" class="flex-1 min-w-0">
-                                <input type="text" id="api-model" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors" value="deepseek-v4-flash">
+                                <input type="text" id="api-model" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors" value="deepseek-v4-flash">
                             </div>
-                            <button onclick="fetchModels()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 rounded-xl transition-all shadow-sm shadow-indigo-500/20 flex items-center gap-1.5 text-sm font-medium shrink-0 active:scale-95" title="拉取可用模型列表">
+                            <button onclick="fetchModels()" class="bg-gemini-600 hover:bg-gemini-500 text-white px-4 rounded-xl transition-all shadow-sm shadow-gemini-500/20 flex items-center gap-1.5 text-sm font-medium shrink-0 active:scale-95" title="拉取可用模型列表">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg>
                                 <span class="hidden sm:inline">拉取</span>
                             </button>
@@ -565,7 +573,7 @@
                     <div>
                         <label class="flex justify-between items-center text-sm mb-2">
                             <span class="font-medium text-slate-700 dark:text-slate-200">聊天内容字体</span>
-                            <span id="font-display" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">16px</span>
+                            <span id="font-display" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-gemini-500/10 text-gemini-600 dark:text-gemini-400">16px</span>
                         </label>
                         <input type="range" id="api-font-size" min="12" max="24" step="1" value="16" class="w-full cursor-pointer" oninput="document.getElementById('font-display').innerText = this.value + 'px'; state.config.fontSize = parseInt(this.value); renderChat();">
                     </div>
@@ -601,7 +609,7 @@
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">Max Tokens (最大输出长度)</label>
-                        <input type="number" id="api-max-tokens" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm font-mono text-slate-900 dark:text-slate-100 transition-colors" value="8000" min="1" max="32768" step="1">
+                        <input type="number" id="api-max-tokens" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm font-mono text-slate-900 dark:text-slate-100 transition-colors" value="8000" min="1" max="32768" step="1">
                     </div>
                 </section>
 
@@ -615,19 +623,19 @@
                     <input type="file" id="backup-file-input" class="hidden" accept=".json,application/json,text/plain" onchange="importBackupFromFile(this)">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button type="button" onclick="exportFullBackup()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] hover:border-indigo-400/70 dark:hover:border-indigo-400/50 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm">
+                        <button type="button" onclick="exportFullBackup()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] hover:border-gemini-400/70 dark:hover:border-gemini-400/50 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                             <span>导出备份文件 (.json)</span>
                         </button>
-                        <button type="button" onclick="copyFullBackup()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] hover:border-indigo-400/70 dark:hover:border-indigo-400/50 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm">
+                        <button type="button" onclick="copyFullBackup()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] hover:border-gemini-400/70 dark:hover:border-gemini-400/50 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <span>复制备份文本</span>
                         </button>
-                        <button type="button" onclick="triggerImportBackupFile()" class="px-3.5 py-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-400/25 hover:bg-indigo-100/80 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                        <button type="button" onclick="triggerImportBackupFile()" class="px-3.5 py-2.5 rounded-xl bg-gemini-50/90 dark:bg-gemini-500/15 border border-gemini-200/80 dark:border-gemini-400/25 hover:bg-gemini-100/80 dark:hover:bg-gemini-500/25 text-gemini-700 dark:text-gemini-300 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
                             <span>选择备份文件导入</span>
                         </button>
-                        <button type="button" onclick="openImportTextModal()" class="px-3.5 py-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-400/25 hover:bg-indigo-100/80 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                        <button type="button" onclick="openImportTextModal()" class="px-3.5 py-2.5 rounded-xl bg-gemini-50/90 dark:bg-gemini-500/15 border border-gemini-200/80 dark:border-gemini-400/25 hover:bg-gemini-100/80 dark:hover:bg-gemini-500/25 text-gemini-700 dark:text-gemini-300 font-semibold text-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
                             <span>粘贴文本导入</span>
                         </button>
@@ -638,7 +646,7 @@
             <!-- Modal Footer -->
             <div class="px-5 md:px-6 pt-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))] md:pb-4 border-t border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-obsidian-900/50 flex justify-end gap-2.5 shrink-0">
                 <button onclick="closeModal('settings-modal')" class="px-5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.07] transition-colors text-sm font-medium">取消</button>
-                <button onclick="saveSettings()" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl transition-all text-sm font-semibold shadow-md shadow-indigo-500/20 active:scale-95">保存配置</button>
+                <button onclick="saveSettings()" class="px-6 py-2.5 bg-gradient-to-r from-gemini-600 to-gemini-500 hover:from-gemini-700 hover:to-gemini-600 text-white rounded-xl transition-all text-sm font-semibold shadow-md shadow-gemini-500/20 active:scale-95">保存配置</button>
             </div>
         </div>
     </div>
@@ -649,7 +657,7 @@
             <!-- Header -->
             <div class="px-5 md:px-6 pb-3.5 pt-[calc(1.1rem+env(safe-area-inset-top))] md:pt-5 flex justify-between items-center shrink-0">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/15 to-purple-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <div class="w-8 h-8 rounded-xl bg-gemini-500/10 text-gemini-600 dark:text-gemini-400 flex items-center justify-center shrink-0">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
                     </div>
                     <div class="min-w-0">
@@ -665,7 +673,7 @@
             <!-- Segmented Pill Tabs -->
             <div class="px-5 md:px-6 pb-4 shrink-0">
                 <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-obsidian-900/90 border border-slate-200/70 dark:border-white/[0.06]">
-                    <button class="tab-btn py-2 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-obsidian-750 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all flex items-center justify-center gap-1.5" onclick="switchTab('system', this)">
+                    <button class="tab-btn py-2 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-obsidian-750 text-gemini-600 dark:text-gemini-300 shadow-sm transition-all flex items-center justify-center gap-1.5" onclick="switchTab('system', this)">
                         <span>文风设定</span>
                         <span id="tab-count-system" class="text-[11px] font-mono opacity-75">0</span>
                     </button>
@@ -685,14 +693,14 @@
             <!-- Tab: System -->
             <div id="tab-system" class="matrix-tab flex-1 flex flex-col overflow-hidden px-5 md:px-6 pb-5 min-h-0">
                 <div class="p-3.5 mb-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/60 border border-slate-200/70 dark:border-white/[0.06] space-y-2.5 shrink-0 flex flex-col">
-                    <input type="text" id="new-sys-title" placeholder="文风 / 系统指令名称..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-indigo-500 text-sm font-medium text-slate-900 dark:text-slate-100">
-                    <textarea id="new-sys-content" rows="2" placeholder="输入详细的系统设定或文风要求..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-indigo-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
+                    <input type="text" id="new-sys-title" placeholder="文风 / 系统指令名称..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-gemini-500 text-sm font-medium text-slate-900 dark:text-slate-100">
+                    <textarea id="new-sys-content" rows="2" placeholder="输入详细的系统设定或文风要求..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-gemini-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
                     <div class="flex items-center justify-end gap-2">
                         <button type="button" onclick="triggerMatrixFileImport('system')" class="px-3.5 py-2 bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-750 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/[0.09] rounded-xl text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5" title="从文件 / iCloud 导入 .md 或 .txt 生成卡片">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
                             导入 .md
                         </button>
-                        <button onclick="addCard('system')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-indigo-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                        <button onclick="addCard('system')" class="px-4 py-2 bg-gemini-600 hover:bg-gemini-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-gemini-500/20 transition-all active:scale-95 flex items-center gap-1.5">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                             保存并添加
                         </button>
@@ -704,14 +712,14 @@
             <!-- Tab: Characters -->
             <div id="tab-characters" class="matrix-tab hidden flex-1 flex flex-col overflow-hidden px-5 md:px-6 pb-5 min-h-0">
                 <div class="p-3.5 mb-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/60 border border-slate-200/70 dark:border-white/[0.06] space-y-2.5 shrink-0 flex flex-col">
-                    <input type="text" id="new-char-title" placeholder="角色姓名 / 代号..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-purple-500 text-sm font-medium text-slate-900 dark:text-slate-100">
-                    <textarea id="new-char-content" rows="2" placeholder="输入角色性格、外貌、背景与关系设定..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-purple-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
+                    <input type="text" id="new-char-title" placeholder="角色姓名 / 代号..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-amber-500 text-sm font-medium text-slate-900 dark:text-slate-100">
+                    <textarea id="new-char-content" rows="2" placeholder="输入角色性格、外貌、背景与关系设定..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-white/[0.08] focus:border-amber-500 text-sm resize-none overflow-y-auto max-h-[120px] text-slate-900 dark:text-slate-100" oninput="autoResize(this)"></textarea>
                     <div class="flex items-center justify-end gap-2">
                         <button type="button" onclick="triggerMatrixFileImport('character')" class="px-3.5 py-2 bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-750 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/[0.09] rounded-xl text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5" title="从文件 / iCloud 导入 .md 或 .txt 生成角色卡">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
                             导入 .md
                         </button>
-                        <button onclick="addCard('character')" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-purple-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                        <button onclick="addCard('character')" class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-semibold shadow-sm shadow-amber-500/20 transition-all active:scale-95 flex items-center gap-1.5">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                             添加角色卡
                         </button>
@@ -779,16 +787,16 @@
             <div class="space-y-4 flex-1 flex flex-col min-h-0">
                 <div class="shrink-0">
                     <label class="block text-xs font-semibold text-slate-400 dark:text-slate-500 mb-1.5 uppercase tracking-wider">设定名称</label>
-                    <input type="text" id="edit-prompt-title" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 text-base font-medium text-slate-900 dark:text-slate-100 shadow-sm">
+                    <input type="text" id="edit-prompt-title" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 text-base font-medium text-slate-900 dark:text-slate-100 shadow-sm">
                 </div>
                 <div class="flex-1 flex flex-col min-h-0">
                     <label class="block text-xs font-semibold text-slate-400 dark:text-slate-500 mb-1.5 uppercase tracking-wider shrink-0">设定内容</label>
-                    <textarea id="edit-prompt-content" rows="4" class="flex-1 w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 text-base resize-none overflow-y-auto text-slate-900 dark:text-slate-100 shadow-sm leading-relaxed"></textarea>
+                    <textarea id="edit-prompt-content" rows="4" class="flex-1 w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 text-base resize-none overflow-y-auto text-slate-900 dark:text-slate-100 shadow-sm leading-relaxed"></textarea>
                 </div>
             </div>
             <div class="shrink-0 pt-4 flex justify-end gap-2.5">
                 <button onclick="closeEditPromptModal()" class="px-5 py-2.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-white/[0.07] text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">取消</button>
-                <button onclick="saveEditedPrompt()" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all active:scale-95">保存修改</button>
+                <button onclick="saveEditedPrompt()" class="px-6 py-2.5 bg-gradient-to-r from-gemini-600 to-gemini-500 hover:from-gemini-700 hover:to-gemini-600 text-white rounded-xl text-sm font-semibold shadow-md shadow-gemini-500/20 transition-all active:scale-95">保存修改</button>
             </div>
         </div>
     </div>
@@ -804,10 +812,10 @@
             </div>
         </div>
         <div class="flex-1 flex flex-col w-full max-w-3xl mx-auto px-5 py-5 overflow-hidden min-h-0">
-            <textarea id="edit-message-content" rows="4" class="flex-1 w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 text-base resize-none overflow-y-auto text-slate-900 dark:text-slate-100 shadow-sm leading-relaxed"></textarea>
+            <textarea id="edit-message-content" rows="4" class="flex-1 w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 text-base resize-none overflow-y-auto text-slate-900 dark:text-slate-100 shadow-sm leading-relaxed"></textarea>
             <div class="shrink-0 pt-4 flex justify-end gap-2.5">
                 <button onclick="closeEditMessageModal()" class="px-5 py-2.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-white/[0.07] text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">取消</button>
-                <button onclick="saveEditedMessage()" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all active:scale-95">保存并提交</button>
+                <button onclick="saveEditedMessage()" class="px-6 py-2.5 bg-gradient-to-r from-gemini-600 to-gemini-500 hover:from-gemini-700 hover:to-gemini-600 text-white rounded-xl text-sm font-semibold shadow-md shadow-gemini-500/20 transition-all active:scale-95">保存并提交</button>
             </div>
         </div>
     </div>
@@ -842,11 +850,11 @@
                 </button>
             </div>
             <div class="p-5">
-                <textarea id="import-backup-textarea" rows="7" placeholder="在此长按粘贴 JSON 备份内容..." class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 text-xs font-mono text-slate-800 dark:text-slate-200 resize-none leading-relaxed"></textarea>
+                <textarea id="import-backup-textarea" rows="7" placeholder="在此长按粘贴 JSON 备份内容..." class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 text-xs font-mono text-slate-800 dark:text-slate-200 resize-none leading-relaxed"></textarea>
             </div>
             <div class="px-5 py-3.5 border-t border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-obsidian-900/50 flex justify-end gap-2">
                 <button onclick="closeImportTextModal()" class="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.07] text-xs font-medium transition-colors">取消</button>
-                <button onclick="confirmImportBackupText()" class="px-5 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-indigo-500/20 transition-all active:scale-95">确认恢复</button>
+                <button onclick="confirmImportBackupText()" class="px-5 py-2 bg-gradient-to-r from-gemini-600 to-gemini-500 hover:from-gemini-700 hover:to-gemini-600 text-white rounded-xl text-xs font-semibold shadow-md shadow-gemini-500/20 transition-all active:scale-95">确认恢复</button>
             </div>
         </div>
     </div>
@@ -856,7 +864,7 @@
         <div class="bg-white/95 dark:bg-obsidian-850/95 border-0 md:border border-slate-200/80 dark:border-white/[0.08] w-full h-full md:h-[82vh] md:max-w-2xl rounded-none md:rounded-3xl shadow-2xl flex flex-col backdrop-blur-2xl overflow-hidden pb-[env(safe-area-inset-bottom)]">
             <div class="px-5 md:px-6 pb-3.5 pt-[calc(1.1rem+env(safe-area-inset-top))] md:pt-5 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <div class="w-8 h-8 rounded-xl bg-gemini-500/10 text-gemini-600 dark:text-gemini-400 flex items-center justify-center shrink-0">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                     </div>
                     <div class="min-w-0">
@@ -865,7 +873,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="copyPreviewAttachment()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-colors">复制全文</button>
+                    <button type="button" onclick="copyPreviewAttachment()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-gemini-600 dark:text-gemini-300 bg-gemini-50 dark:bg-gemini-500/15 hover:bg-gemini-100 dark:hover:bg-gemini-500/25 transition-colors">复制全文</button>
                     <button type="button" onclick="closeAttachmentPreview()" class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
@@ -1047,12 +1055,12 @@
                 badge.classList.remove('hidden');
             }
             if (btn) {
-                btn.className = 'h-8 px-2.5 flex items-center gap-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-500/15 hover:bg-indigo-100/90 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-400/25 text-indigo-600 dark:text-indigo-300 transition-all active:scale-95 text-xs font-semibold';
+                btn.className = 'h-8 px-2.5 flex items-center gap-1.5 rounded-full bg-gemini-50/90 dark:bg-gemini-500/15 hover:bg-gemini-100/90 dark:hover:bg-gemini-500/25 border border-gemini-200/80 dark:border-gemini-400/25 text-gemini-600 dark:text-gemini-300 transition-all active:scale-95 text-xs font-semibold';
             }
 
             tray.innerHTML = pendingAttachments.map(att => `
-                <div onclick="previewPendingAttachment('${att.id}')" class="inline-flex items-center gap-1.5 max-w-full pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-100/90 dark:bg-obsidian-750/90 border border-slate-200/80 dark:border-white/[0.08] hover:border-indigo-400/60 dark:hover:border-indigo-400/50 cursor-pointer transition-all group">
-                    <svg class="text-indigo-500 dark:text-indigo-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                <div onclick="previewPendingAttachment('${att.id}')" class="inline-flex items-center gap-1.5 max-w-full pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-100/90 dark:bg-obsidian-750/90 border border-slate-200/80 dark:border-white/[0.08] hover:border-gemini-400/60 dark:hover:border-gemini-400/50 cursor-pointer transition-all group">
+                    <svg class="text-gemini-500 dark:text-gemini-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
                     <span class="text-xs font-medium text-slate-800 dark:text-slate-100 truncate max-w-[140px] sm:max-w-[200px]">${escapeHTML(att.name)}</span>
                     <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">${formatCharCount(att.charCount || att.content.length)}</span>
                     <button type="button" onclick="removePendingAttachment('${att.id}', event)" class="w-5 h-5 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0" title="移除附件">
@@ -1065,20 +1073,20 @@
         function handleComposerDragOver(e) {
             e.preventDefault();
             const shell = document.getElementById('composer-shell');
-            if (shell) shell.classList.add('ring-2', 'ring-indigo-500/60');
+            if (shell) shell.classList.add('ring-2', 'ring-gemini-500/60');
         }
 
         function handleComposerDragLeave(e) {
             const shell = document.getElementById('composer-shell');
             if (shell && !shell.contains(e.relatedTarget)) {
-                shell.classList.remove('ring-2', 'ring-indigo-500/60');
+                shell.classList.remove('ring-2', 'ring-gemini-500/60');
             }
         }
 
         function handleComposerDrop(e) {
             e.preventDefault();
             const shell = document.getElementById('composer-shell');
-            if (shell) shell.classList.remove('ring-2', 'ring-indigo-500/60');
+            if (shell) shell.classList.remove('ring-2', 'ring-gemini-500/60');
             const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
             if (files.length > 0) processChatFiles(files);
         }
@@ -1210,7 +1218,7 @@
             const isPwd = input.type === 'password';
             input.type = isPwd ? 'text' : 'password';
             if (btn) {
-                btn.classList.toggle('text-indigo-500', isPwd);
+                btn.classList.toggle('text-gemini-500', isPwd);
                 btn.classList.toggle('text-slate-400', !isPwd);
             }
         }
@@ -1434,7 +1442,7 @@
             };
             return {
                 _waychat_backup: true,
-                version: 'v6.9',
+                version: 'v7.0',
                 storageKey: 'deepseek_client_state_v28',
                 exportedAt: new Date().toISOString(),
                 data: rawData
@@ -1826,7 +1834,7 @@
                 const s = item.session || {};
                 const count = (s.messages || []).length;
                 return `
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/70 border border-slate-200/70 dark:border-white/[0.06] mb-2.5 gap-3 hover:border-indigo-300/60 dark:hover:border-indigo-500/30 transition-colors">
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 dark:bg-obsidian-800/70 border border-slate-200/70 dark:border-white/[0.06] mb-2.5 gap-3 hover:border-gemini-300/60 dark:hover:border-gemini-500/30 transition-colors">
                     <div class="flex-1 min-w-0">
                         <div class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">${escapeHTML(s.title || '未命名对话')}</div>
                         <div class="text-xs text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-2">
@@ -1835,7 +1843,7 @@
                             <span>${count} 条消息</span>
                         </div>
                     </div>
-                    <button onclick="restoreFromTrash('${s.id}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 border border-indigo-200/60 dark:border-indigo-400/20 transition-all active:scale-95">恢复</button>
+                    <button onclick="restoreFromTrash('${s.id}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-gemini-600 dark:text-gemini-300 bg-gemini-50 dark:bg-gemini-500/15 hover:bg-gemini-100 dark:hover:bg-gemini-500/25 border border-gemini-200/60 dark:border-gemini-400/20 transition-all active:scale-95">恢复</button>
                 </div>`;
             }).join('');
         }
@@ -1910,7 +1918,7 @@
         function providerDotClass(p, withRing = false) {
             if (p === 'minimax') return withRing ? 'w-2 h-2 rounded-full bg-amber-500 ring-4 ring-amber-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
             if (p === 'gemini') return withRing ? 'w-2 h-2 rounded-full bg-gradient-to-tr from-blue-500 via-emerald-400 to-rose-400 ring-4 ring-blue-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-gradient-to-tr from-blue-500 via-emerald-400 to-rose-400 shrink-0';
-            return withRing ? 'w-2 h-2 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
+            return withRing ? 'w-2 h-2 rounded-full bg-gemini-500 ring-4 ring-gemini-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-gemini-500 shrink-0';
         }
 
         function renderModelSelector() {
@@ -1958,15 +1966,15 @@
             container.innerHTML = items.map(it => {
                 const active = it.model === current && it.provider === currentProvider;
                 return `
-                <button data-model="${escapeHTML(it.model)}" data-provider="${it.provider}" onclick="selectModel(this.dataset.model, this.dataset.provider)" class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-indigo-50/90 dark:bg-indigo-500/15 ring-1 ring-indigo-500/25' : 'hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'}">
+                <button data-model="${escapeHTML(it.model)}" data-provider="${it.provider}" onclick="selectModel(this.dataset.model, this.dataset.provider)" class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-gemini-50/90 dark:bg-gemini-500/15 ring-1 ring-gemini-500/25' : 'hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'}">
                     <span class="flex items-center gap-2.5 flex-1 min-w-0">
                         <span class="${providerDotClass(it.provider, false)}"></span>
                         <span class="flex-1 min-w-0">
-                            <span class="block text-sm font-semibold ${active ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-100'} truncate">${escapeHTML(formatModelName(it.model))}</span>
+                            <span class="block text-sm font-semibold ${active ? 'text-gemini-700 dark:text-gemini-300' : 'text-slate-800 dark:text-slate-100'} truncate">${escapeHTML(formatModelName(it.model))}</span>
                             <span class="block text-[11px] text-slate-400 dark:text-slate-500">${providerDisplayName(it.provider)}</span>
                         </span>
                     </span>
-                    ${active ? '<svg class="text-indigo-600 dark:text-indigo-400 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
+                    ${active ? '<svg class="text-gemini-600 dark:text-gemini-400 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
                 </button>`;
             }).join('');
         }
@@ -2024,7 +2032,7 @@
             box.classList.remove('hidden');
             list.innerHTML = items.map(it => {
                 const chipBadge = it.provider === 'deepseek'
-                    ? { cls: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400', tag: 'DS' }
+                    ? { cls: 'bg-gemini-500/10 text-gemini-600 dark:text-gemini-400', tag: 'DS' }
                     : it.provider === 'minimax'
                     ? { cls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', tag: 'MM' }
                     : { cls: 'bg-sky-500/10 text-sky-600 dark:text-sky-400', tag: 'GM' };
@@ -2079,17 +2087,17 @@
             if(activeSession.activeSystems && activeSession.activeSystems.length > 0) {
                 activeSession.activeSystems.forEach(id => {
                     const sysCard = state.systemCards.find(c => c.id === id);
-                    if(sysCard) html += buildPopoverItem('文风', sysCard.title, 'system', id, 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400');
+                    if(sysCard) html += buildPopoverItem('文风', sysCard.title, 'system', id, 'bg-gemini-500/10 text-gemini-600 dark:text-gemini-400');
                 });
             }
             if(activeSession.systemPrompt) {
-                html += buildPopoverItem('文风', activeSession.systemPrompt.title, 'legacy-system', 'legacy', 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400');
+                html += buildPopoverItem('文风', activeSession.systemPrompt.title, 'legacy-system', 'legacy', 'bg-gemini-500/10 text-gemini-600 dark:text-gemini-400');
             }
 
             if(activeSession.activeCharacters && activeSession.activeCharacters.length > 0) {
                 activeSession.activeCharacters.forEach(id => {
                     const c = state.characterCards.find(x => x.id === id);
-                    if(c) html += buildPopoverItem('角色', c.title, 'character', id, 'bg-purple-500/10 text-purple-600 dark:text-purple-400');
+                    if(c) html += buildPopoverItem('角色', c.title, 'character', id, 'bg-amber-500/10 text-amber-600 dark:text-amber-400');
                 });
             }
 
@@ -2280,7 +2288,7 @@
             const cur = currentEffort();
             container.innerHTML = levels.map(lv => {
                 const active = lv.value === cur;
-                return `<button onclick="setEffort('${lv.value}')" class="w-full text-left px-3 py-2 rounded-xl transition-all text-xs ${active ? 'bg-indigo-600 text-white font-semibold shadow-sm' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]'}">
+                return `<button onclick="setEffort('${lv.value}')" class="w-full text-left px-3 py-2 rounded-xl transition-all text-xs ${active ? 'bg-gemini-600 text-white font-semibold shadow-sm' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]'}">
                     <span class="flex items-center justify-between">
                         <span>${lv.label}</span>
                         <span class="${active ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'} font-mono text-[11px]">${lv.value}</span>
@@ -2333,7 +2341,7 @@
 
                 const container = document.getElementById('model-input-container');
                 const currentModel = state.config.model || 'deepseek-v4-flash';
-                const fieldClass = 'w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors';
+                const fieldClass = 'w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors';
                 if (container) {
                     const amObj = state.config.availableModels && typeof state.config.availableModels === 'object' && !Array.isArray(state.config.availableModels)
                         ? state.config.availableModels : null;
@@ -2368,7 +2376,7 @@
 
         function updateProviderButtons() {
             const p = state.config.provider || 'deepseek';
-            const active = 'bg-white dark:bg-obsidian-750 text-indigo-600 dark:text-indigo-300 shadow-sm';
+            const active = 'bg-white dark:bg-obsidian-750 text-gemini-600 dark:text-gemini-300 shadow-sm';
             const idle = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
             const dBtn = document.getElementById('provider-deepseek-btn');
             const mBtn = document.getElementById('provider-minimax-btn');
@@ -2398,7 +2406,7 @@
                 state.config.geminiModel = (modelEl ? modelEl.value.trim() : 'gemini-4-neon').replace(/^models\//, '');
             }
             state.config.provider = p;
-            const inputClass = 'w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors';
+            const inputClass = 'w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors';
             const mc = document.getElementById('model-input-container');
             if (p === 'deepseek') {
                 state.config.apiUrl = state.config.deepseekApiUrl || 'https://api.deepseek.com/v1';
@@ -2505,7 +2513,7 @@
             }
 
             statusDiv.textContent = '正在拉取模型列表...';
-            statusDiv.className = 'text-xs mt-1.5 text-indigo-500 font-medium';
+            statusDiv.className = 'text-xs mt-1.5 text-gemini-500 font-medium';
             statusDiv.classList.remove('hidden');
 
             try {
@@ -2545,7 +2553,7 @@
                 if (currentModel && !ids.includes(currentModel)) {
                     options = `<option value="${escapeHTML(currentModel)}" selected>${escapeHTML(currentModel)}</option>` + options;
                 }
-                modelContainer.innerHTML = `<select id="api-model" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400 text-sm text-slate-900 dark:text-slate-100 transition-colors">${options}</select>`;
+                modelContainer.innerHTML = `<select id="api-model" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors">${options}</select>`;
                 const amObj = state.config.availableModels && typeof state.config.availableModels === 'object' && !Array.isArray(state.config.availableModels)
                     ? state.config.availableModels : {};
                 amObj[provAm] = ids;
@@ -2753,7 +2761,7 @@
             document.querySelectorAll('.tab-btn').forEach(el => {
                 el.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all flex items-center justify-center gap-1.5';
             });
-            btn.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-obsidian-750 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all flex items-center justify-center gap-1.5';
+            btn.className = 'tab-btn py-2 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-obsidian-750 text-gemini-600 dark:text-gemini-300 shadow-sm transition-all flex items-center justify-center gap-1.5';
         }
 
         function createChatFromPlot(plotId, event) {
@@ -2829,10 +2837,10 @@
                 return `
                 <label class="relative flex items-center cursor-pointer group w-full">
                     <input type="checkbox" class="sr-only card-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMatrixItem('system', '${p.id}', this.checked)">
-                    <div class="w-full p-3.5 rounded-2xl flex justify-between items-center gap-3 transition-all border ${isChecked ? 'border-indigo-500/70 bg-indigo-50/50 dark:bg-indigo-500/10 shadow-sm' : 'bg-white dark:bg-obsidian-800/50 border-slate-200/70 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'}">
+                    <div class="w-full p-3.5 rounded-2xl flex justify-between items-center gap-3 transition-all border ${isChecked ? 'border-gemini-500/70 bg-gemini-50/50 dark:bg-gemini-500/10 shadow-sm' : 'bg-white dark:bg-obsidian-800/50 border-slate-200/70 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'}">
                         <div class="flex-1 min-w-0">
-                            <div class="font-semibold text-sm ${isChecked ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-100'} flex items-center gap-2 truncate">
-                                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${isChecked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                            <div class="font-semibold text-sm ${isChecked ? 'text-gemini-600 dark:text-gemini-300' : 'text-slate-800 dark:text-slate-100'} flex items-center gap-2 truncate">
+                                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${isChecked ? 'bg-gemini-600 border-gemini-600 text-white' : 'border-slate-300 dark:border-slate-600'}">
                                     ${isChecked ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
                                 </span>
                                 <span class="truncate">${escapeHTML(p.title)}</span>
@@ -2854,10 +2862,10 @@
                 return `
                 <label class="relative flex items-center cursor-pointer group w-full">
                     <input type="checkbox" class="sr-only card-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMatrixItem('character', '${c.id}', this.checked)">
-                    <div class="w-full p-3.5 rounded-2xl flex justify-between items-center gap-3 transition-all border ${isChecked ? 'border-purple-500/70 bg-purple-50/40 dark:bg-purple-500/10' : 'bg-white dark:bg-obsidian-800/50 border-slate-200/70 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'}">
+                    <div class="w-full p-3.5 rounded-2xl flex justify-between items-center gap-3 transition-all border ${isChecked ? 'border-amber-500/70 bg-amber-50/40 dark:bg-amber-500/10' : 'bg-white dark:bg-obsidian-800/50 border-slate-200/70 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'}">
                         <div class="flex-1 min-w-0">
-                            <div class="font-semibold text-sm ${isChecked ? 'text-purple-600 dark:text-purple-300' : 'text-slate-800 dark:text-slate-100'} flex items-center gap-2 truncate">
-                                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${isChecked ? 'bg-purple-600 border-purple-600 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                            <div class="font-semibold text-sm ${isChecked ? 'text-amber-600 dark:text-amber-300' : 'text-slate-800 dark:text-slate-100'} flex items-center gap-2 truncate">
+                                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${isChecked ? 'bg-amber-600 border-amber-600 text-white' : 'border-slate-300 dark:border-slate-600'}">
                                     ${isChecked ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
                                 </span>
                                 <span class="truncate">${escapeHTML(c.title)}</span>
@@ -2890,7 +2898,7 @@
                             <div class="text-xs text-slate-400 dark:text-slate-500 truncate mt-1 pl-6">${escapeHTML(p.content)}</div>
                         </div>
                         <div class="flex items-center gap-1 shrink-0 z-10">
-                            <button type="button" onclick="createChatFromPlot('${p.id}', event)" class="w-8 h-8 flex items-center justify-center rounded-lg text-indigo-500 hover:bg-indigo-500/10 transition-colors" title="以此剧情创建新对话"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+                            <button type="button" onclick="createChatFromPlot('${p.id}', event)" class="w-8 h-8 flex items-center justify-center rounded-lg text-gemini-500 hover:bg-gemini-500/10 transition-colors" title="以此剧情创建新对话"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
                             <button type="button" onclick="openEditPromptModal('plot', '${p.id}', event)" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors" title="编辑"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
                             <button type="button" onclick="deleteCard('plot', '${p.id}'); event.preventDefault();" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="删除"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
                         </div>
@@ -3066,7 +3074,7 @@
                 const hasMatrix = (s.activeSystems && s.activeSystems.length > 0) || s.systemPrompt || (s.activeCharacters && s.activeCharacters.length > 0) || (s.activePlots && s.activePlots.length > 0);
                 const recentLabel = i === 0 ? '<div class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5 mb-1.5 px-2.5">最近对话</div>' : '';
                 const matrixBadge = hasMatrix
-                    ? '<span class="text-indigo-500/80 dark:text-indigo-400/80 shrink-0 flex items-center" title="已挂载设定"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg></span>'
+                    ? '<span class="text-gemini-500/80 dark:text-gemini-400/80 shrink-0 flex items-center" title="已挂载设定"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></svg></span>'
                     : '';
                 return recentLabel + `
                 <div class="group relative flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-all ${isActive ? 'bg-white dark:bg-obsidian-750 shadow-sm ring-1 ring-slate-200/80 dark:ring-white/[0.08] text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-white/[0.04]'}"
@@ -3107,7 +3115,7 @@
                     <details class="thinking-box mb-4 border border-slate-200/80 dark:border-white/[0.08] rounded-2xl bg-slate-50/80 dark:bg-obsidian-800/60 overflow-hidden w-full z-10 relative">
                         <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.04] transition-colors flex items-center justify-between select-none">
                             <span class="flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-md bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center">
+                                <span class="w-5 h-5 rounded-md bg-gemini-500/10 text-gemini-500 dark:text-gemini-400 flex items-center justify-center">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
                                 </span>
                                 <span>深度思考过程</span>
@@ -3144,7 +3152,7 @@
 
             const count = getActiveMatrixCount(session);
             if (count > 0) {
-                bookBtn.className = "h-10 min-w-[2.5rem] px-3 flex items-center justify-center gap-1.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-500/15 hover:bg-indigo-100/90 dark:hover:bg-indigo-500/25 backdrop-blur-xl transition-all shadow-glass dark:shadow-glass-dark border border-indigo-400/50 dark:border-indigo-400/40 text-indigo-600 dark:text-indigo-300 active:scale-95";
+                bookBtn.className = "h-10 min-w-[2.5rem] px-3 flex items-center justify-center gap-1.5 rounded-xl bg-gemini-50/90 dark:bg-gemini-500/15 hover:bg-gemini-100/90 dark:hover:bg-gemini-500/25 backdrop-blur-xl transition-all shadow-glass dark:shadow-glass-dark border border-gemini-400/50 dark:border-gemini-400/40 text-gemini-600 dark:text-gemini-300 active:scale-95";
                 if (countEl) {
                     countEl.innerText = count;
                     countEl.classList.remove('hidden');
@@ -3170,23 +3178,19 @@
                 container.innerHTML = `
                     <div class="min-h-[58vh] flex flex-col items-center justify-center text-center select-none px-4 animate-fade-up">
                         <div class="relative mb-6">
-                            <div class="absolute -inset-4 bg-gradient-to-tr from-indigo-500/20 via-violet-500/20 to-sky-400/20 rounded-full blur-2xl"></div>
-                            <div class="relative w-16 h-16 rounded-[22px] bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 flex items-center justify-center shadow-xl shadow-indigo-500/25 ring-1 ring-white/20">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M4.5 7.5L8.75 16.5L12 10L15.25 16.5L19.5 7.5" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="12" cy="5.2" r="1.4" fill="white" fill-opacity="0.95"/>
-                                </svg>
+                            <div class="absolute -inset-4 bg-gradient-to-tr from-gemini-500/20 via-sky-400/15 to-emerald-400/15 rounded-full blur-2xl"></div>
+                            <div class="relative w-[68px] h-[68px] rounded-[20px] bg-white overflow-hidden shadow-[0_12px_32px_rgba(73,130,245,0.18),0_2px_8px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-1 ring-slate-200/80 dark:ring-white/15">
+                                <img src="./apple-touch-icon.png" onerror="this.onerror=null;if(window.WAYCHAT_LOGO_FALLBACK)this.src=window.WAYCHAT_LOGO_FALLBACK" alt="WayChat" class="w-full h-full object-cover">
                             </div>
                         </div>
-                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-indigo-200 dark:to-slate-200 bg-clip-text text-transparent mb-2.5">你好，Way</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm md:text-base max-w-md leading-relaxed mb-7">输入灵感或指令以开启对话，或通过设定控制台挂载你的文风、角色与剧情世界。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-gemini-200 dark:to-slate-200 bg-clip-text text-transparent mb-6">你好，Way</h2>
                         <div class="flex flex-wrap items-center justify-center gap-2.5">
-                            <button onclick="openModal('world-matrix-modal')" class="px-4 py-2 rounded-full bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-white/[0.08] hover:border-indigo-400/60 dark:hover:border-indigo-400/50 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-all hover:-translate-y-0.5">
-                                <span class="w-2 h-2 rounded-full ${matrixCount > 0 ? 'bg-indigo-500' : 'bg-slate-300 dark:bg-slate-600'}"></span>
+                            <button onclick="openModal('world-matrix-modal')" class="px-4 py-2 rounded-full bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-white/[0.08] hover:border-gemini-400/60 dark:hover:border-gemini-400/50 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                                <span class="w-2 h-2 rounded-full ${matrixCount > 0 ? 'bg-gemini-500' : 'bg-slate-300 dark:bg-slate-600'}"></span>
                                 <span>${matrixCount > 0 ? `已注入 ${matrixCount} 项设定` : '配置文风 / 角色 / 剧情'}</span>
                             </button>
-                            <button onclick="toggleModelPopover(event)" class="px-4 py-2 rounded-full bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-white/[0.08] hover:border-indigo-400/60 dark:hover:border-indigo-400/50 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-all hover:-translate-y-0.5">
-                                <svg class="text-indigo-500" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <button onclick="toggleModelPopover(event)" class="px-4 py-2 rounded-full bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-white/[0.08] hover:border-gemini-400/60 dark:hover:border-gemini-400/50 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                                <svg class="text-gemini-500" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                                 <span>当前引擎：${escapeHTML(modelLabel)}</span>
                             </button>
                         </div>
@@ -3212,8 +3216,8 @@
                     const attCardsHtml = atts.length > 0 ? `
                         <div class="flex flex-wrap justify-end gap-2 ${msg.content ? 'mb-2' : ''} max-w-full">
                             ${atts.map((att, attIdx) => `
-                                <button type="button" onclick="previewMessageAttachment(${index}, ${attIdx})" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-obsidian-800/95 border border-slate-200/80 dark:border-white/[0.09] hover:border-indigo-400/70 dark:hover:border-indigo-400/50 shadow-sm transition-all text-left max-w-full active:scale-[0.99]">
-                                    <span class="w-8 h-8 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                <button type="button" onclick="previewMessageAttachment(${index}, ${attIdx})" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-obsidian-800/95 border border-slate-200/80 dark:border-white/[0.09] hover:border-gemini-400/70 dark:hover:border-gemini-400/50 shadow-sm transition-all text-left max-w-full active:scale-[0.99]">
+                                    <span class="w-8 h-8 rounded-xl bg-gemini-500/10 dark:bg-gemini-500/15 text-gemini-600 dark:text-gemini-400 flex items-center justify-center shrink-0">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                                     </span>
                                     <span class="min-w-0 flex-1">
@@ -3233,7 +3237,7 @@
                             ${bubbleHtml}
 
                             <div class="flex items-center gap-1 mt-1.5 mr-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity ${isGenerating ? 'hidden' : ''}">
-                                <button onclick="copyMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="复制文本"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                                <button onclick="copyMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-gemini-600 dark:hover:text-gemini-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="复制文本"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                                 <button onclick="editMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="修改"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
                                 <button onclick="forkSession(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="从此分支"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></button>
                                 <button onclick="deleteMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="删除"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
@@ -3245,8 +3249,8 @@
                     <div class="flex flex-col items-start group w-full max-w-3xl mx-auto">
                         <div class="w-full relative flex flex-col items-start">
                             <div class="flex items-center gap-2 mb-2 select-none">
-                                <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 flex items-center justify-center shadow-sm shrink-0">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4.5 7.5L8.75 16.5L12 10L15.25 16.5L19.5 7.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <div class="w-6 h-6 rounded-[7px] bg-white overflow-hidden shadow-sm ring-1 ring-slate-200/90 dark:ring-white/15 shrink-0">
+                                    <img src="./apple-touch-icon.png" onerror="this.onerror=null;if(window.WAYCHAT_LOGO_FALLBACK)this.src=window.WAYCHAT_LOGO_FALLBACK" alt="Way" class="w-full h-full object-cover">
                                 </div>
                                 <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 tracking-tight">Way</span>
                                 ${msg.model ? `<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 px-1.5 py-0.5 rounded-md bg-slate-100/80 dark:bg-white/[0.04]">${escapeHTML((msg.model || '').replace(/-/g, ' '))}</span>` : ''}
@@ -3255,7 +3259,7 @@
                             <div class="py-1 message-content prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-100 w-full" style="${fontSizeStyle}">${parsedContent}</div>
 
                             <div class="flex items-center gap-1 mt-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity ${isGenerating ? 'hidden' : ''}">
-                                <button onclick="copyMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="复制文本"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                                <button onclick="copyMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-gemini-600 dark:hover:text-gemini-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="复制文本"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                                 <button onclick="editMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="修改"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
                                 <button onclick="forkSession(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors" title="从此分支"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></button>
                                 <button onclick="deleteMessage(${index})" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="删除"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
