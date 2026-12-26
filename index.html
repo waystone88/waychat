@@ -346,6 +346,8 @@ img, video { max-width: 100%; height: auto; }
 .bg-gemini-500 { background-color: rgb(73, 130, 245); }
 .bg-gemini-500\/10 { background-color: rgba(73, 130, 245, 0.1); }
 .bg-gemini-600 { background-color: rgb(26, 115, 232); }
+.bg-purple-500 { background-color: rgb(168, 85, 247); }
+.bg-purple-500\/10 { background-color: rgba(168, 85, 247, 0.1); }
 .bg-rose-500 { background-color: rgb(244, 63, 94); }
 .bg-rose-500\/10 { background-color: rgba(244, 63, 94, 0.1); }
 .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.1); }
@@ -378,6 +380,7 @@ img, video { max-width: 100%; height: auto; }
 .text-gemini-500\/80 { color: rgba(73, 130, 245, 0.8); }
 .text-gemini-600 { color: rgb(26, 115, 232); }
 .text-gemini-700 { color: rgb(21, 87, 176); }
+.text-purple-600 { color: rgb(147, 51, 234); }
 .text-rose-500 { color: rgb(244, 63, 94); }
 .text-sky-600 { color: rgb(2, 132, 199); }
 .text-slate-400 { color: rgb(148, 163, 184); }
@@ -431,6 +434,7 @@ img, video { max-width: 100%; height: auto; }
 .ring-gemini-500\/20 { --tw-ring-color: rgba(73, 130, 245, 0.2); }
 .ring-gemini-500\/25 { --tw-ring-color: rgba(73, 130, 245, 0.25); }
 .ring-gemini-500\/60 { --tw-ring-color: rgba(73, 130, 245, 0.6); }
+.ring-purple-500\/20 { --tw-ring-color: rgba(168, 85, 247, 0.2); }
 .ring-slate-200\/80 { --tw-ring-color: rgba(226, 232, 240, 0.8); }
 .ring-slate-200\/90 { --tw-ring-color: rgba(226, 232, 240, 0.9); }
 .opacity-0 { opacity: 0; }
@@ -567,6 +571,7 @@ img, video { max-width: 100%; height: auto; }
 .dark .dark\:text-gemini-300 { color: rgb(138, 180, 248); }
 .dark .dark\:text-gemini-400 { color: rgb(102, 157, 246); }
 .dark .dark\:text-gemini-400\/80 { color: rgba(102, 157, 246, 0.8); }
+.dark .dark\:text-purple-400 { color: rgb(192, 132, 252); }
 .dark .dark\:text-sky-400 { color: rgb(56, 189, 248); }
 .dark .dark\:text-slate-100 { color: rgb(241, 245, 249); }
 .dark .dark\:text-slate-200 { color: rgb(226, 232, 240); }
@@ -617,6 +622,7 @@ img, video { max-width: 100%; height: auto; }
 @media (min-width: 640px) {
     .sm\:inline { display: inline; }
     .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .sm\:max-w-\[200px\] { max-width: 200px; }
     .sm\:max-w-\[260px\] { max-width: 260px; }
 }
@@ -914,7 +920,7 @@ img, video { max-width: 100%; height: auto; }
                 </div>
                 <div class="flex items-baseline gap-1.5 truncate">
                     <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">WayChat</h1>
-                    <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-white/[0.07] text-slate-500 dark:text-slate-400">v7.1</span>
+                    <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-white/[0.07] text-slate-500 dark:text-slate-400">v7.2</span>
                 </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -1114,10 +1120,11 @@ img, video { max-width: 100%; height: auto; }
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">服务商 (Provider)</label>
-                        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-obsidian-900/80 border border-slate-200/60 dark:border-white/[0.05]">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-obsidian-900/80 border border-slate-200/60 dark:border-white/[0.05]">
                             <button type="button" onclick="switchProvider('deepseek')" id="provider-deepseek-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">DeepSeek</button>
                             <button type="button" onclick="switchProvider('minimax')" id="provider-minimax-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">MiniMax</button>
                             <button type="button" onclick="switchProvider('gemini')" id="provider-gemini-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">Gemini</button>
+                            <button type="button" onclick="switchProvider('venice')" id="provider-venice-btn" class="py-2 rounded-lg font-semibold text-sm transition-all">Venice</button>
                         </div>
                     </div>
 
@@ -1506,13 +1513,19 @@ img, video { max-width: 100%; height: auto; }
                 geminiApiUrl: 'https://generativelanguage.googleapis.com/v1beta',
                 geminiApiKey: '',
                 geminiModel: 'gemini-4-neon',
+                veniceApiUrl: 'https://api.venice.ai/api/v1',
+                veniceApiKey: '',
+                veniceModel: 'venice-uncensored-1-2',
                 deepseekModels: ['deepseek-v4-flash'],
                 minimaxModels: ['MiniMax-M3.1-Flash'],
                 geminiModels: ['gemini-4-neon'],
+                veniceModels: ['venice-uncensored-1-2'],
+                veniceModelMeta: {},
                 darkMode: false,
                 deepseekEffort: 'high',
                 minimaxEffort: 'xhigh',
                 geminiEffort: 'high',
+                veniceEffort: 'auto',
                 temperature: 1.0,
                 maxTokens: 8000,
                 historyTurns: 20,
@@ -1895,25 +1908,31 @@ img, video { max-width: 100%; height: auto; }
                 if (savedState) {
                     const parsed = JSON.parse(savedState);
                     state = { ...state, ...parsed };
-                    state.config = { ...{provider: 'deepseek', apiUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-v4-flash', deepseekApiUrl: 'https://api.deepseek.com/v1', deepseekApiKey: '', deepseekModel: 'deepseek-v4-flash', minimaxApiUrl: 'https://api.minimax.cn/v1', minimaxApiKey: '', minimaxModel: 'MiniMax-M3.1-Flash', geminiApiUrl: 'https://generativelanguage.googleapis.com/v1beta', geminiApiKey: '', geminiModel: 'gemini-4-neon', geminiModels: ['gemini-4-neon'], darkMode: false, deepseekEffort: 'high', minimaxEffort: 'xhigh', geminiEffort: 'high', temperature: 1.0, maxTokens: 8000, historyTurns: 20, fontSize: 16, uiFontSize: 16}, ...parsed.config };
+                    state.config = { ...{provider: 'deepseek', apiUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-v4-flash', deepseekApiUrl: 'https://api.deepseek.com/v1', deepseekApiKey: '', deepseekModel: 'deepseek-v4-flash', minimaxApiUrl: 'https://api.minimax.cn/v1', minimaxApiKey: '', minimaxModel: 'MiniMax-M3.1-Flash', geminiApiUrl: 'https://generativelanguage.googleapis.com/v1beta', geminiApiKey: '', geminiModel: 'gemini-4-neon', geminiModels: ['gemini-4-neon'], veniceApiUrl: 'https://api.venice.ai/api/v1', veniceApiKey: '', veniceModel: 'venice-uncensored-1-2', veniceModels: ['venice-uncensored-1-2'], veniceModelMeta: {}, darkMode: false, deepseekEffort: 'high', minimaxEffort: 'xhigh', geminiEffort: 'high', veniceEffort: 'auto', temperature: 1.0, maxTokens: 8000, historyTurns: 20, fontSize: 16, uiFontSize: 16}, ...parsed.config };
                     if (!state.config.deepseekApiKey) state.config.deepseekApiKey = (state.config.provider === 'deepseek' ? state.config.apiKey : '') || '';
                     if (!state.config.deepseekModel) state.config.deepseekModel = 'deepseek-v4-flash';
                     if (!state.config.deepseekApiUrl) state.config.deepseekApiUrl = 'https://api.deepseek.com/v1';
                     if (!state.config.geminiApiUrl) state.config.geminiApiUrl = 'https://generativelanguage.googleapis.com/v1beta';
                     if (!state.config.geminiModel) state.config.geminiModel = 'gemini-4-neon';
                     state.config.geminiModel = (state.config.geminiModel || 'gemini-4-neon').replace(/^models\//, '');
+                    if (!state.config.veniceApiUrl) state.config.veniceApiUrl = 'https://api.venice.ai/api/v1';
+                    if (!state.config.veniceModel) state.config.veniceModel = 'venice-uncensored-1-2';
+                    if (!state.config.veniceModelMeta || typeof state.config.veniceModelMeta !== 'object') state.config.veniceModelMeta = {};
                     if (!Array.isArray(state.config.deepseekModels) || state.config.deepseekModels.length === 0) state.config.deepseekModels = [state.config.deepseekModel || 'deepseek-v4-flash'];
                     if (!Array.isArray(state.config.minimaxModels) || state.config.minimaxModels.length === 0) state.config.minimaxModels = [state.config.minimaxModel || 'MiniMax-M3.1-Flash'];
                     if (!Array.isArray(state.config.geminiModels) || state.config.geminiModels.length === 0) state.config.geminiModels = [state.config.geminiModel || 'gemini-4-neon'];
+                    if (!Array.isArray(state.config.veniceModels) || state.config.veniceModels.length === 0) state.config.veniceModels = [state.config.veniceModel || 'venice-uncensored-1-2'];
                     if (state.config.deepseekModel && !state.config.deepseekModels.includes(state.config.deepseekModel)) state.config.deepseekModels.push(state.config.deepseekModel);
                     if (state.config.minimaxModel && !state.config.minimaxModels.includes(state.config.minimaxModel)) state.config.minimaxModels.push(state.config.minimaxModel);
                     if (state.config.geminiModel && !state.config.geminiModels.includes(state.config.geminiModel)) state.config.geminiModels.push(state.config.geminiModel);
+                    if (state.config.veniceModel && !state.config.veniceModels.includes(state.config.veniceModel)) state.config.veniceModels.push(state.config.veniceModel);
                     const dsRaw = state.config.deepseekModels || [];
                     const mmRaw = state.config.minimaxModels || [];
                     const gmRaw = (state.config.geminiModels || []).map(m => (m || '').replace(/^models\//, ''));
                     state.config.deepseekModels = [...new Set(dsRaw.filter(m => /^deepseek/i.test(m)))];
                     state.config.minimaxModels = [...new Set(mmRaw.filter(m => /^minimax/i.test(m)))];
                     state.config.geminiModels = [...new Set(gmRaw.filter(m => /^gemini/i.test(m)))];
+                    state.config.veniceModels = [...new Set((state.config.veniceModels || []).filter(Boolean))];
                     [...dsRaw, ...mmRaw, ...gmRaw].forEach(m => {
                         const clean = (m || '').replace(/^models\//, '');
                         if (/^minimax/i.test(clean) && !state.config.minimaxModels.includes(clean)) state.config.minimaxModels.push(clean);
@@ -1923,11 +1942,12 @@ img, video { max-width: 100%; height: auto; }
                     if (state.config.deepseekModels.length === 0) state.config.deepseekModels = ['deepseek-v4-flash'];
                     if (state.config.minimaxModels.length === 0) state.config.minimaxModels = ['MiniMax-M3.1-Flash'];
                     if (state.config.geminiModels.length === 0) state.config.geminiModels = ['gemini-4-neon'];
+                    if (state.config.veniceModels.length === 0) state.config.veniceModels = ['venice-uncensored-1-2'];
                     if (!/^deepseek/i.test(state.config.deepseekModel || '')) state.config.deepseekModel = state.config.deepseekModels[0];
                     if (!/^minimax/i.test(state.config.minimaxModel || '')) state.config.minimaxModel = state.config.minimaxModels[0];
                     if (!/^gemini/i.test(state.config.geminiModel || '')) state.config.geminiModel = state.config.geminiModels[0];
                     const provClean = state.config.provider || 'deepseek';
-                    if (provClean !== 'deepseek' && provClean !== 'minimax' && provClean !== 'gemini') {
+                    if (provClean !== 'deepseek' && provClean !== 'minimax' && provClean !== 'gemini' && provClean !== 'venice') {
                         state.config.provider = 'deepseek';
                         state.config.model = state.config.deepseekModel || 'deepseek-v4-flash';
                         state.config.apiUrl = state.config.deepseekApiUrl || 'https://api.deepseek.com/v1';
@@ -1944,11 +1964,16 @@ img, video { max-width: 100%; height: auto; }
                         state.config.model = state.config.geminiModel;
                         state.config.apiUrl = state.config.geminiApiUrl || 'https://generativelanguage.googleapis.com/v1beta';
                         state.config.apiKey = state.config.geminiApiKey || '';
+                    } else if (provClean === 'venice' && !state.config.model) {
+                        state.config.model = state.config.veniceModel;
+                        state.config.apiUrl = state.config.veniceApiUrl || 'https://api.venice.ai/api/v1';
+                        state.config.apiKey = state.config.veniceApiKey || '';
                     }
                     if (state.config.thinkingMode !== undefined) delete state.config.thinkingMode;
                     if (!state.config.deepseekEffort) state.config.deepseekEffort = 'high';
                     if (!state.config.minimaxEffort) state.config.minimaxEffort = 'xhigh';
                     if (!state.config.geminiEffort) state.config.geminiEffort = 'high';
+                    if (!state.config.veniceEffort) state.config.veniceEffort = 'auto';
                     if(parsed.prompts && !parsed.systemCards) state.systemCards = parsed.prompts;
                     if(!state.characterCards) state.characterCards = [];
                     if(!state.plotCards) state.plotCards = [];
@@ -2069,7 +2094,7 @@ img, video { max-width: 100%; height: auto; }
             };
             return {
                 _waychat_backup: true,
-                version: 'v7.1',
+                version: 'v7.2',
                 storageKey: 'deepseek_client_state_v28',
                 exportedAt: new Date().toISOString(),
                 data: rawData
@@ -2549,12 +2574,14 @@ img, video { max-width: 100%; height: auto; }
         function providerDisplayName(p) {
             if (p === 'minimax') return 'MiniMax';
             if (p === 'gemini') return 'Gemini';
+            if (p === 'venice') return 'Venice';
             return 'DeepSeek';
         }
 
         function providerDotClass(p, withRing = false) {
             if (p === 'minimax') return withRing ? 'w-2 h-2 rounded-full bg-amber-500 ring-4 ring-amber-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
             if (p === 'gemini') return withRing ? 'w-2 h-2 rounded-full bg-gradient-to-tr from-blue-500 via-emerald-400 to-rose-400 ring-4 ring-blue-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-gradient-to-tr from-blue-500 via-emerald-400 to-rose-400 shrink-0';
+            if (p === 'venice') return withRing ? 'w-2 h-2 rounded-full bg-purple-500 ring-4 ring-purple-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-purple-500 shrink-0';
             return withRing ? 'w-2 h-2 rounded-full bg-gemini-500 ring-4 ring-gemini-500/20 shrink-0' : 'w-2 h-2 rounded-full bg-gemini-500 shrink-0';
         }
 
@@ -2589,6 +2616,7 @@ img, video { max-width: 100%; height: auto; }
             (cfg.deepseekModels || []).forEach(m => items.push({ provider: 'deepseek', model: m }));
             (cfg.minimaxModels || []).forEach(m => items.push({ provider: 'minimax', model: m }));
             (cfg.geminiModels || []).forEach(m => items.push({ provider: 'gemini', model: m }));
+            (cfg.veniceModels || []).forEach(m => items.push({ provider: 'venice', model: m }));
             return items;
         }
 
@@ -2623,12 +2651,14 @@ img, video { max-width: 100%; height: auto; }
             const isMinimax = /^minimax/i.test(cleanModel);
             const isGemini = /^gemini/i.test(cleanModel);
             const target = explicitProvider
-                || (isDs ? 'deepseek'
+                || ((cfg.veniceModels || []).includes(cleanModel) && !isDs && !isMinimax && !isGemini ? 'venice'
+                : isDs ? 'deepseek'
                 : isMinimax ? 'minimax'
                 : isGemini ? 'gemini'
                 : (cfg.deepseekModels || []).includes(cleanModel) ? 'deepseek'
                 : (cfg.minimaxModels || []).includes(cleanModel) ? 'minimax'
                 : (cfg.geminiModels || []).includes(cleanModel) ? 'gemini'
+                : (cfg.veniceModels || []).includes(cleanModel) ? 'venice'
                 : null);
             if (target === 'deepseek') {
                 cfg.provider = 'deepseek';
@@ -2647,6 +2677,12 @@ img, video { max-width: 100%; height: auto; }
                 cfg.geminiModel = cleanModel;
                 cfg.apiUrl = cfg.geminiApiUrl || 'https://generativelanguage.googleapis.com/v1beta';
                 cfg.apiKey = cfg.geminiApiKey || '';
+                cfg.model = cleanModel;
+            } else if (target === 'venice') {
+                cfg.provider = 'venice';
+                cfg.veniceModel = cleanModel;
+                cfg.apiUrl = cfg.veniceApiUrl || 'https://api.venice.ai/api/v1';
+                cfg.apiKey = cfg.veniceApiKey || '';
                 cfg.model = cleanModel;
             } else {
                 cfg.model = cleanModel;
@@ -2672,6 +2708,8 @@ img, video { max-width: 100%; height: auto; }
                     ? { cls: 'bg-gemini-500/10 text-gemini-600 dark:text-gemini-400', tag: 'DS' }
                     : it.provider === 'minimax'
                     ? { cls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', tag: 'MM' }
+                    : it.provider === 'venice'
+                    ? { cls: 'bg-purple-500/10 text-purple-600 dark:text-purple-400', tag: 'VN' }
                     : { cls: 'bg-sky-500/10 text-sky-600 dark:text-sky-400', tag: 'GM' };
                 return `
                 <button onclick="removeSavedModelFromChip(this)" data-provider="${it.provider}" data-model="${escapeHTML(it.model)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] text-xs transition-all hover:border-rose-300 dark:hover:border-rose-500/40 group">
@@ -2685,7 +2723,7 @@ img, video { max-width: 100%; height: auto; }
         function removeSavedModelFromChip(el) {
             const provider = el.dataset.provider;
             const model = el.dataset.model;
-            const key = provider === 'deepseek' ? 'deepseekModels' : (provider === 'minimax' ? 'minimaxModels' : 'geminiModels');
+            const key = provider === 'deepseek' ? 'deepseekModels' : (provider === 'minimax' ? 'minimaxModels' : (provider === 'venice' ? 'veniceModels' : 'geminiModels'));
             state.config[key] = (state.config[key] || []).filter(m => m !== model);
             saveState();
             renderSavedModels();
@@ -2839,6 +2877,13 @@ img, video { max-width: 100%; height: auto; }
                 { value: 'high', label: '高', badge: 'H' },
                 { value: 'xhigh', label: '极高', badge: 'XH' },
             ],
+            venice: [
+                { value: 'auto', label: '自动 (默认)', badge: 'A' },
+                { value: 'off', label: '关闭思考', badge: '0' },
+                { value: 'low', label: '低', badge: 'L' },
+                { value: 'medium', label: '中', badge: 'M' },
+                { value: 'high', label: '高', badge: 'H' },
+            ],
         };
 
         function isGeminiNativeUrl(url) {
@@ -2892,7 +2937,7 @@ img, video { max-width: 100%; height: auto; }
 
         function currentEffort() {
             const p = currentProvider();
-            return state.config[p + 'Effort'] || (p === 'minimax' ? 'xhigh' : 'high');
+            return state.config[p + 'Effort'] || (p === 'minimax' ? 'xhigh' : p === 'venice' ? 'auto' : 'high');
         }
 
         function effortLevelsFor(provider) {
@@ -2963,7 +3008,7 @@ img, video { max-width: 100%; height: auto; }
                 const keyEl = document.getElementById('api-key');
                 keyEl.value = state.config.apiKey || '';
                 keyEl.type = 'password';
-                keyEl.placeholder = (state.config.provider === 'gemini') ? 'AIza...' : 'sk-...';
+                keyEl.placeholder = (state.config.provider === 'gemini') ? 'AIza...' : (state.config.provider === 'venice') ? 'VENICE-INFERENCE-KEY-...' : 'sk-...';
                 document.getElementById('api-temperature').value = state.config.temperature ?? 1.0;
                 document.getElementById('temp-display').innerText = parseFloat(state.config.temperature ?? 1.0).toFixed(1);
                 document.getElementById('api-max-tokens').value = state.config.maxTokens ?? 8000;
@@ -3019,9 +3064,11 @@ img, video { max-width: 100%; height: auto; }
             const dBtn = document.getElementById('provider-deepseek-btn');
             const mBtn = document.getElementById('provider-minimax-btn');
             const gBtn = document.getElementById('provider-gemini-btn');
+            const vBtn = document.getElementById('provider-venice-btn');
             if (dBtn) dBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'deepseek' ? active : idle);
             if (mBtn) mBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'minimax' ? active : idle);
             if (gBtn) gBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'gemini' ? active : idle);
+            if (vBtn) vBtn.className = 'py-2 rounded-lg font-semibold text-sm transition-all ' + (p === 'venice' ? active : idle);
         }
 
         function switchProvider(p) {
@@ -3042,6 +3089,10 @@ img, video { max-width: 100%; height: auto; }
                 state.config.geminiApiUrl = urlEl.value.trim();
                 state.config.geminiApiKey = keyEl.value.trim();
                 state.config.geminiModel = (modelEl ? modelEl.value.trim() : 'gemini-4-neon').replace(/^models\//, '');
+            } else if (cur === 'venice') {
+                state.config.veniceApiUrl = urlEl.value.trim();
+                state.config.veniceApiKey = keyEl.value.trim();
+                state.config.veniceModel = modelEl ? modelEl.value.trim() : 'venice-uncensored-1-2';
             }
             state.config.provider = p;
             const inputClass = 'w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/[0.09] focus:border-gemini-500 dark:focus:border-gemini-400 text-sm text-slate-900 dark:text-slate-100 transition-colors';
@@ -3056,6 +3107,11 @@ img, video { max-width: 100%; height: auto; }
                 state.config.apiKey = state.config.minimaxApiKey || '';
                 state.config.model = state.config.minimaxModel || 'MiniMax-M3.1-Flash';
                 keyEl.placeholder = 'sk-...';
+            } else if (p === 'venice') {
+                state.config.apiUrl = state.config.veniceApiUrl || 'https://api.venice.ai/api/v1';
+                state.config.apiKey = state.config.veniceApiKey || '';
+                state.config.model = state.config.veniceModel || 'venice-uncensored-1-2';
+                keyEl.placeholder = 'VENICE-INFERENCE-KEY-...';
             } else {
                 state.config.apiUrl = state.config.geminiApiUrl || 'https://generativelanguage.googleapis.com/v1beta';
                 state.config.apiKey = state.config.geminiApiKey || '';
@@ -3096,6 +3152,9 @@ img, video { max-width: 100%; height: auto; }
             } else if (prov === 'minimax') {
                 state.config.minimaxApiUrl = state.config.apiUrl;
                 state.config.minimaxApiKey = state.config.apiKey;
+            } else if (prov === 'venice') {
+                state.config.veniceApiUrl = state.config.apiUrl;
+                state.config.veniceApiKey = state.config.apiKey;
             } else {
                 state.config.geminiApiUrl = state.config.apiUrl;
                 state.config.geminiApiKey = state.config.apiKey;
@@ -3107,22 +3166,27 @@ img, video { max-width: 100%; height: auto; }
                 if (arr.length > 12) arr.splice(0, arr.length - 12);
                 state.config[key] = arr;
             };
-            const isDs = /^deepseek/i.test(state.config.model);
-            const isMinimax = /^minimax/i.test(state.config.model);
-            const isGemini = /^gemini/i.test(state.config.model);
-            if (isDs && !isMinimax && !isGemini) {
-                state.config.deepseekModel = state.config.model;
-                addFav('deepseekModels', state.config.model);
-            } else if (isMinimax && !isDs && !isGemini) {
-                state.config.minimaxModel = state.config.model;
-                addFav('minimaxModels', state.config.model);
-            } else if (isGemini && !isDs && !isMinimax) {
-                state.config.geminiModel = state.config.model;
-                addFav('geminiModels', state.config.model);
+            if (prov === 'venice') {
+                state.config.veniceModel = state.config.model;
+                addFav('veniceModels', state.config.model);
             } else {
-                if (prov === 'deepseek') { state.config.deepseekModel = state.config.model; addFav('deepseekModels', state.config.model); }
-                else if (prov === 'minimax') { state.config.minimaxModel = state.config.model; addFav('minimaxModels', state.config.model); }
-                else { state.config.geminiModel = state.config.model; addFav('geminiModels', state.config.model); }
+                const isDs = /^deepseek/i.test(state.config.model);
+                const isMinimax = /^minimax/i.test(state.config.model);
+                const isGemini = /^gemini/i.test(state.config.model);
+                if (isDs && !isMinimax && !isGemini) {
+                    state.config.deepseekModel = state.config.model;
+                    addFav('deepseekModels', state.config.model);
+                } else if (isMinimax && !isDs && !isGemini) {
+                    state.config.minimaxModel = state.config.model;
+                    addFav('minimaxModels', state.config.model);
+                } else if (isGemini && !isDs && !isMinimax) {
+                    state.config.geminiModel = state.config.model;
+                    addFav('geminiModels', state.config.model);
+                } else {
+                    if (prov === 'deepseek') { state.config.deepseekModel = state.config.model; addFav('deepseekModels', state.config.model); }
+                    else if (prov === 'minimax') { state.config.minimaxModel = state.config.model; addFav('minimaxModels', state.config.model); }
+                    else { state.config.geminiModel = state.config.model; addFav('geminiModels', state.config.model); }
+                }
             }
             state.config.temperature = parseFloat(document.getElementById('api-temperature').value);
             state.config.maxTokens = parseInt(document.getElementById('api-max-tokens').value, 10) || 8000;
@@ -3173,6 +3237,38 @@ img, video { max-width: 100%; height: auto; }
                         .filter(id => id && !/(embedding|aqa|imagen|veo|tts)/i.test(id));
                     const rank = id => /gemini-(4|helium)/i.test(id) ? 0 : /gemini-3/i.test(id) ? 1 : /gemini-2\.5/i.test(id) ? 2 : 3;
                     ids.sort((a, b) => rank(a) - rank(b));
+                } else if (provAm === 'venice') {
+                    const res = await fetch(`${baseUrl}/models?type=text`, { method: 'GET', headers: { 'Authorization': `Bearer ${apiKey}` } });
+                    if (!res.ok) {
+                        const errObj = await res.json().catch(() => ({}));
+                        const errMsg = typeof errObj.error === 'string' ? errObj.error : errObj.error?.message;
+                        throw new Error(errMsg || `请求失败: HTTP ${res.status}`);
+                    }
+                    const data = await res.json();
+                    if (!data || !Array.isArray(data.data)) throw new Error('数据格式错误');
+                    const textModels = data.data.filter(m => {
+                        if (!m || !m.id) return false;
+                        if (m.type && m.type !== 'text') return false;
+                        if (/(image|video|audio|tts|asr|embedding|whisper|upscale|inpaint|flux|wan-|sora|veo)/i.test(m.id)) return false;
+                        return true;
+                    });
+                    const metaMap = {};
+                    textModels.forEach(m => {
+                        const caps = m.model_spec?.capabilities || {};
+                        metaMap[m.id] = {
+                            reasoning: !!caps.supportsReasoning,
+                            reasoningEffort: !!caps.supportsReasoningEffort,
+                            effortOptions: Array.isArray(caps.reasoningEffortOptions) ? caps.reasoningEffortOptions : null
+                        };
+                    });
+                    state.config.veniceModelMeta = metaMap;
+                    const rankVenice = id => {
+                        if (/^venice-uncensored/i.test(id)) return 0;
+                        if (/uncensored/i.test(id)) return 1;
+                        if (/^(deepseek|zai-org-glm|z-ai-glm|claude|gemini|grok|gpt)/i.test(id)) return 2;
+                        return 3;
+                    };
+                    ids = textModels.map(m => m.id).sort((a, b) => rankVenice(a) - rankVenice(b));
                 } else {
                     const res = await fetch(`${baseUrl}/models`, { method: 'GET', headers: { 'Authorization': `Bearer ${apiKey}` } });
                     if (!res.ok) {
@@ -3197,7 +3293,7 @@ img, video { max-width: 100%; height: auto; }
                 amObj[provAm] = ids;
                 state.config.availableModels = amObj;
                 saveState();
-                statusDiv.textContent = `获取成功：已找到 ${ids.length} 个模型`;
+                statusDiv.textContent = provAm === 'venice' ? `获取成功：已筛选出 ${ids.length} 个文本模型` : `获取成功：已找到 ${ids.length} 个模型`;
                 statusDiv.className = 'text-xs mt-1.5 text-emerald-500 font-medium';
             } catch (err) {
                 statusDiv.textContent = `获取失败: ${err.message}`;
@@ -4228,13 +4324,22 @@ img, video { max-width: 100%; height: auto; }
                     const titleBody = {
                         model: titleModel,
                         stream: false,
-                        max_tokens: provider === 'gemini' ? 512 : 100,
+                        max_tokens: (provider === 'gemini' || provider === 'venice') ? 256 : 100,
                         messages: [{ role: 'user', content: titlePromptText }]
                     };
                     if (provider === 'deepseek') {
                         titleBody.thinking = { type: "disabled" };
                     } else if (provider === 'gemini') {
                         titleBody.reasoning_effort = resolveGeminiThinkingLevel(titleModel, 'minimal');
+                    } else if (provider === 'venice') {
+                        titleBody.venice_parameters = {
+                            include_venice_system_prompt: false,
+                            strip_thinking_response: true,
+                            disable_thinking: true,
+                            enable_web_search: 'off',
+                            enable_web_scraping: false,
+                            enable_x_search: false
+                        };
                     }
                     const response = await fetch(`${baseUrl}/chat/completions`, {
                         method: 'POST',
@@ -4439,6 +4544,32 @@ img, video { max-width: 100%; height: auto; }
                     } else {
                         delete payload.reasoning_effort;
                     }
+                } else if (provider === 'venice') {
+                    delete payload.thinking;
+                    delete payload.reasoning_effort;
+                    const vEffort = state.config.veniceEffort || 'auto';
+                    const vParams = {
+                        include_venice_system_prompt: false,
+                        strip_thinking_response: true,
+                        enable_web_search: 'off',
+                        enable_web_scraping: false,
+                        enable_x_search: false
+                    };
+                    const vMeta = state.config.veniceModelMeta && state.config.veniceModelMeta[cleanTargetModel];
+                    if (vEffort === 'off') {
+                        vParams.disable_thinking = true;
+                    } else if (['low', 'medium', 'high'].includes(vEffort)) {
+                        const allowEffort = !vMeta || vMeta.reasoningEffort !== false;
+                        if (allowEffort) {
+                            if (vMeta && Array.isArray(vMeta.effortOptions) && vMeta.effortOptions.length > 0 && !vMeta.effortOptions.includes(vEffort)) {
+                                const fallbackOpt = vMeta.effortOptions.includes('medium') ? 'medium' : vMeta.effortOptions.includes('high') ? 'high' : vMeta.effortOptions[0];
+                                if (fallbackOpt && fallbackOpt !== 'none') payload.reasoning_effort = fallbackOpt;
+                            } else {
+                                payload.reasoning_effort = vEffort;
+                            }
+                        }
+                    }
+                    payload.venice_parameters = vParams;
                 }
             }
 
@@ -4456,7 +4587,7 @@ img, video { max-width: 100%; height: auto; }
 
                 if (!response.ok) {
                     const err = await response.json().catch(() => ({}));
-                    const errMsg = Array.isArray(err) ? err[0]?.error?.message : err.error?.message;
+                    const errMsg = Array.isArray(err) ? err[0]?.error?.message : (typeof err.error === 'string' ? err.error : err.error?.message);
                     throw new Error(errMsg || `HTTP ${response.status}`);
                 }
 
